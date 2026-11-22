@@ -31,6 +31,8 @@ const siteUrl = requireValue("NEXT_PUBLIC_SITE_URL");
 const adminBaseUrl = requireValue("SMKH_ADMIN_BASE_URL");
 const notificationRecipient = requireValue("LEAD_NOTIFICATION_EMAIL");
 const gaMeasurementId = requireValue("NEXT_PUBLIC_GA_MEASUREMENT_ID");
+const chatApiUrl = requireValue("MERXUS_SMKH_CHAT_API_URL");
+const chatToken = requireValue("MERXUS_SMKH_CHAT_TOKEN");
 
 if (supabaseUrl !== expected.supabaseUrl) fail("the Supabase project URL is not PropertyIntelligence.");
 if (!publishableKey.startsWith("sb_publishable_")) fail("the Supabase publishable key format is invalid.");
@@ -43,6 +45,8 @@ if ((process.env.SMKH_APPROVED_SHARING_RECIPIENTS || "[]").trim() !== "[]") fail
 if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("search indexing must be enabled for this approved release.");
 if (notificationRecipient.toLowerCase() !== expected.ownerEmail) fail("the notification recipient is not the Workside owner only.");
 if (!/^G-[A-Z0-9]+$/.test(gaMeasurementId)) fail("NEXT_PUBLIC_GA_MEASUREMENT_ID is not a valid GA4 measurement ID.");
+if (!chatApiUrl.startsWith("https://")) fail("MERXUS_SMKH_CHAT_API_URL must use HTTPS.");
+if (chatToken.length < 32) fail("MERXUS_SMKH_CHAT_TOKEN is missing or too short.");
 
 const activeGnzKeys = Object.entries(process.env)
   .filter(([key, value]) => key.includes("GNZ") && String(value ?? "").trim())

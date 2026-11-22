@@ -33,6 +33,7 @@ export default function PrivacyPage() {
 
       <h2>Analytics choices</h2>
       <p>Analytics remains disabled unless you choose to allow it. You can reject analytics or withdraw a previous choice from the site's privacy control. Names, email addresses, telephone numbers, property addresses, free-text comments, and Admin data are not intentionally included in analytics events.</p>
+      <p>The optional AI homeowner assistant works without a login and does not require contact or property information. Messages are transmitted to our AI service provider only to generate a response, and Sell My Kern Home does not intentionally store raw chat questions, responses, or conversation transcripts. Please do not enter sensitive personal or financial information. We retain aggregate topic counts, resource-link activity, request success or failure, and model token/cost information without the message text. Short-lived, one-way technical identifiers may be processed to enforce rate and spending limits and prevent abuse.</p>
 
       <h2>Contact and marketing choices</h2>
       <p>Contact about a requested inquiry may use the method you select. Optional external-sharing consent and optional automated-marketing consent are separate, unchecked choices. Neither is required to submit a first-party inquiry or a condition of any purchase. Marketing permission does not authorize external sharing, and sharing permission does not authorize automated marketing.</p>

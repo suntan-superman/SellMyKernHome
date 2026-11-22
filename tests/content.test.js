@@ -273,10 +273,12 @@ test("homepage and social metadata use the optimized Craftsman hero image", () =
   const homepage = read("app/page.js");
   const layout = read("app/layout.js");
   const site = read("lib/site.js");
+  const siteContent = read("lib/site-content.js");
   const imagePath = "public/images/craftsman-home-exterior-v2.webp";
   assert.equal(fs.existsSync(path.join(root, imagePath)), true, imagePath);
-  assert.match(homepage, /src="\/images\/craftsman-home-exterior-v2\.webp"/);
-  assert.match(homepage, /alt="Blue-gray Craftsman-style home with a welcoming lit porch and landscaped front walk"/);
+  assert.match(homepage, /src=\{homepageImage\}/);
+  assert.match(homepage, /alt="Homepage image for Sell My Kern Home"/);
+  assert.match(siteContent, /DEFAULT_HOMEPAGE_IMAGE = "\/images\/craftsman-home-exterior-v2\.webp"/);
   assert.match(layout, /url: "\/images\/craftsman-home-exterior-v2\.webp", width: 1536, height: 1024/);
   assert.match(layout, /images: \["\/images\/craftsman-home-exterior-v2\.webp"\]/);
   assert.match(site, /url: "\/images\/craftsman-home-exterior-v2\.webp", width: 1536, height: 1024/);
