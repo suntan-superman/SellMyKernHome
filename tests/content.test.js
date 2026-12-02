@@ -181,6 +181,20 @@ test("Bakersfield option comparison is substantive and preserves claim boundarie
   assert.match(component, /does not state that SMKH is a cash buyer/);
   assert.doesNotMatch(pages, /close in (?:as little as )?\d|offer (?:today|within \d)|no (?:fees|commissions|closing costs)/i);
 });
+test("Bakersfield as-is landing page owns its intent and links supporting seller resources", () => {
+  const pages = read("content/seller-pages.js");
+  const home = read("app/page.js");
+  const route = read("app/sell-house-as-is-bakersfield/page.js");
+  const article = read("content/articles.js");
+  const landing = pages.slice(pages.indexOf('"sell-house-as-is-bakersfield": {'), pages.indexOf('"sell-inherited-house-bakersfield": {'));
+  assert.match(landing, /title: "Selling Your House As Is in Bakersfield, California"/);
+  assert.match(landing, /metaTitle: "Sell My House As-Is in Bakersfield, CA"/);
+  for (const phrase of ["current condition", "California disclosures", "Inherited or vacant homes", "likely net proceeds", "does not buy homes, provide brokerage services, or represent sellers"]) assert.ok(landing.includes(phrase), phrase);
+  for (const href of ["/sell-inherited-house-bakersfield", "/sell-vacant-house-bakersfield", "/sell-house-needs-repairs-bakersfield", "/insights/sell-as-is-or-repair-bakersfield", "/contact"]) assert.ok(landing.includes(href), href);
+  assert.match(home, /href="\/sell-house-as-is-bakersfield"/);
+  assert.match(article, /\/sell-house-as-is-bakersfield", "Read the Bakersfield guide to selling a house as-is"/);
+  assert.match(route, /path: "\/sell-house-as-is-bakersfield"/);
+});
 test("vacant Bakersfield home page uses local records, practical planning, and existing seller resources", () => {
   const pages = read("content/seller-pages.js");
   const route = read("app/sell-vacant-house-bakersfield/page.js");

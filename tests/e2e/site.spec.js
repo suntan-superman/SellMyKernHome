@@ -124,6 +124,21 @@ test("required public routes return useful pages", async ({ page }) => {
   }
 });
 
+test("Bakersfield as-is guide has distinct metadata, contextual links, and inquiry CTA", async ({ page }) => {
+  const response = await page.goto("/sell-house-as-is-bakersfield");
+  expect(response.ok()).toBeTruthy();
+  await expect(page).toHaveTitle("Sell My House As-Is in Bakersfield, CA | Sell My Kern Home");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selling Your House As Is in Bakersfield, California");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://sellmykernhome.com/sell-house-as-is-bakersfield");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /without making repairs/);
+  await expect(page.getByRole("link", { name: "Discuss My Property" }).first()).toHaveAttribute("href", "/#property-form");
+  for (const href of ["/sell-inherited-house-bakersfield", "/sell-vacant-house-bakersfield", "/sell-house-needs-repairs-bakersfield", "/insights/sell-as-is-or-repair-bakersfield", "/sell-your-house-bakersfield"]) {
+    await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+  }
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
 test("the approved as-is article is public while the other drafts remain inaccessible", async ({ page, request }) => {
   const approved = "sell-as-is-or-repair-bakersfield";
   const drafts = ["selling-inherited-property-kern-county", "options-when-house-needs-major-repairs", "questions-before-signing-property-purchase-agreement"];
