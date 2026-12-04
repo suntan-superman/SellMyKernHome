@@ -9,6 +9,7 @@ export default function sitemap() {
   const dated = (path, priority = 0.7, lastModified = "2026-11-01") => ({ url: `${SITE_URL}${path}`, lastModified, changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : priority });
   return [
     ...coreRoutes.map((route) => dated(route)),
+    dated("/testimonials", 0.65, "2026-12-04"),
     ...Object.entries(sellerPages).filter(([, page]) => page.approvedForIndexing).map(([slug, page]) => dated(`/${slug}`, 0.8, page.updated ?? "2026-11-01")),
     ...articles.filter((article) => article.approvedForIndexing).map((article) => ({ url: `${SITE_URL}/insights/${article.slug}`, lastModified: article.updated, changeFrequency: "monthly", priority: 0.65 })),
   ];

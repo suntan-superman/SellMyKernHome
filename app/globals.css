@@ -3263,6 +3263,11 @@ summary:focus-visible {
 .smkh-testimonial { margin: 0; padding: 1.5rem; border: 1px solid #e2e6e3; border-radius: .75rem; background: #fff; }
 .smkh-testimonial blockquote { margin: 0; color: #24352c; line-height: 1.7; }
 .smkh-testimonial figcaption { margin-top: 1rem; color: #68766d; font-size: .9rem; }
+.testimonial-page { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.testimonial-page .smkh-testimonial-grid { margin-top: 1.5rem; }
+.testimonial-empty { margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #d8e2dc; border-radius: .75rem; background: #f7faf8; }
+.testimonial-empty h3 { margin: 0 0 .5rem; }
+.testimonial-empty p { margin: 0; }
 .smkh-content-admin { display: grid; gap: 1.25rem; }
 .smkh-content-admin .admin-panel { display: grid; gap: 1rem; }
 .smkh-content-admin .admin-panel-heading { margin-bottom: 0; }

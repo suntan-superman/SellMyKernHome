@@ -117,11 +117,28 @@ test("phone contact formats as a US number and uses the brand radio accent", asy
 });
 
 test("required public routes return useful pages", async ({ page }) => {
-  for (const route of ["/how-it-works","/selling-situations","/sell-your-house-bakersfield","/sell-house-as-is-bakersfield","/sell-inherited-house-bakersfield","/sell-house-needs-repairs-bakersfield","/sell-rental-property-bakersfield","/selling-situations/vacant-property","/selling-situations/relocating","/about","/faq","/contact","/privacy-policy","/privacy-choices","/terms","/insights","/tools/home-carrying-cost-calculator","/tools/which-selling-option-fits-me"]) {
+  for (const route of ["/how-it-works","/selling-situations","/sell-your-house-bakersfield","/sell-house-as-is-bakersfield","/sell-inherited-house-bakersfield","/sell-house-needs-repairs-bakersfield","/sell-rental-property-bakersfield","/selling-situations/vacant-property","/selling-situations/relocating","/about","/testimonials","/faq","/contact","/privacy-policy","/privacy-choices","/terms","/insights","/tools/home-carrying-cost-calculator","/tools/which-selling-option-fits-me"]) {
     const response = await page.goto(route); expect(response.ok(), route).toBeTruthy(); await expect(page.locator("h1")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${route} horizontal overflow`).toBeLessThanOrEqual(1);
   }
+});
+
+test("testimonials are public, canonical, accessible, and represented without review-star markup", async ({ page }) => {
+  const response = await page.goto("/testimonials");
+  expect(response.ok()).toBeTruthy();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("What homeowners have chosen to share");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://sellmykernhome.com/testimonials");
+  const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(structuredData.join(" ")).toContain("WebPage");
+  expect(structuredData.join(" ")).toContain("BreadcrumbList");
+  expect(structuredData.join(" ")).not.toMatch(/AggregateRating|"Review"/);
+  await expect(page.locator('footer a[href="/testimonials"]')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  const results = await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(results.violations.filter((item) => ["serious", "critical"].includes(item.impact))).toEqual([]);
 });
 
 test("Bakersfield as-is guide has distinct metadata, contextual links, and inquiry CTA", async ({ page }) => {

@@ -19,7 +19,7 @@ export async function GET(request) {
   if (auth.response) return auth.response;
   const [{ data: settings, error: settingsError }, { data: testimonials, error }] = await Promise.all([
     auth.context.client.from("smkh_site_settings").select("key,value,updated_at").eq("key", "homepage_image").maybeSingle(),
-    auth.context.client.from("smkh_testimonials").select("id,quote,attribution,status,sort_order,created_at,updated_at").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
+    auth.context.client.from("smkh_testimonials").select("id,quote,attribution,testimonial_date,status,sort_order,created_at,updated_at").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
   ]);
   if (settingsError || error) return NextResponse.json({ message: "Content storage is unavailable. Apply the SMKH public-content migration, then retry." }, { status: 503 });
   return NextResponse.json({ homepageImage: settings?.value || "/images/craftsman-home-exterior-v2.webp", testimonials: testimonials || [] }, { headers: { "Cache-Control": "private, no-store" } });
@@ -34,9 +34,11 @@ export async function POST(request) {
   const operation = body?.operation;
   if (operation === "upsert") {
     const quote = clean(body.quote, 1600); const attribution = clean(body.attribution, 160); const status = body.status;
+    const testimonialDate = body.testimonialDate;
     const sortOrder = Number(body.sortOrder || 0);
-    if (!quote || !["draft", "published"].includes(status) || !Number.isInteger(sortOrder) || Math.abs(sortOrder) > 10000) return NextResponse.json({ message: "Enter a quote and valid publication status." }, { status: 422 });
-    const record = { quote, attribution, status, sort_order: sortOrder, updated_at: new Date().toISOString() };
+    const validDate = typeof testimonialDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(testimonialDate) && !Number.isNaN(Date.parse(`${testimonialDate}T00:00:00Z`)) && new Date(`${testimonialDate}T00:00:00Z`).toISOString().slice(0, 10) === testimonialDate;
+    if (!quote || !["draft", "published"].includes(status) || !Number.isInteger(sortOrder) || Math.abs(sortOrder) > 10000 || (testimonialDate && !validDate)) return NextResponse.json({ message: "Enter a quote, valid date, and publication status." }, { status: 422 });
+    const record = { quote, attribution, testimonial_date: testimonialDate || null, status, sort_order: sortOrder, updated_at: new Date().toISOString() };
     if (body.id) {
       if (!UUID.test(body.id)) return NextResponse.json({ message: "Testimonial not found." }, { status: 404 });
       const { data, error } = await auth.context.client.from("smkh_testimonials").update(record).eq("id", body.id).select("id").maybeSingle();
@@ -47,6 +49,7 @@ export async function POST(request) {
       if (error) return NextResponse.json({ message: "The testimonial could not be created." }, { status: 500 });
     }
     revalidatePath("/");
+    revalidatePath("/testimonials");
     return NextResponse.json({ ok: true });
   }
   if (operation === "delete") {
@@ -54,6 +57,7 @@ export async function POST(request) {
     const { error } = await auth.context.client.from("smkh_testimonials").delete().eq("id", body.id);
     if (error) return NextResponse.json({ message: "The testimonial could not be deleted." }, { status: 500 });
     revalidatePath("/");
+    revalidatePath("/testimonials");
     return NextResponse.json({ ok: true });
   }
   if (operation === "homepage-image") {

@@ -9,6 +9,7 @@ import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
 import PhoneLink from "@/components/PhoneLink";
 import ArticleCards from "@/components/ArticleCards";
+import TestimonialCard from "@/components/TestimonialCard";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_E164, BUSINESS_PHONE_SERVICE_LABEL, OPERATOR_DISCLOSURE, OPERATOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublicSiteContent } from "@/lib/site-content";
 
@@ -36,7 +37,7 @@ export default async function HomePage() {
     </section>
 
     <section className="reassurance"><p><strong>A useful conversation starts with the property—not pressure.</strong> Your inquiry goes only to {form.recipientTeam} for first-party review. External partner delivery is currently disabled and requires a separate permission and identified approved recipient before activation. Share only what feels relevant now.</p></section>
-    {testimonials.length > 0 && <section className="section content-shell smkh-testimonials"><div className="section-heading"><div><p className="eyebrow">HOMEOWNER EXPERIENCES</p><h2>Shared with permission</h2></div><p>These comments are provided by people who chose to share their experience.</p></div><div className="smkh-testimonial-grid">{testimonials.map((item) => <figure className="smkh-testimonial" key={item.id}><blockquote>“{item.quote}”</blockquote>{item.attribution && <figcaption>{item.attribution}</figcaption>}</figure>)}</div></section>}
+    {testimonials.length > 0 && <section className="section content-shell smkh-testimonials"><div className="section-heading"><div><p className="eyebrow">HOMEOWNER EXPERIENCES</p><h2>Shared with permission</h2></div><p>These comments are provided by people who chose to share their experience. Individual situations and outcomes vary.</p></div><div className="smkh-testimonial-grid">{testimonials.map((item) => <TestimonialCard item={item} key={item.id} />)}</div><p className="section-link"><Link className="text-link" href="/testimonials">View all homeowner experiences <ArrowRight size={17} /></Link></p></section>}
 
     <section className="section content-shell"><div className="section-heading"><div><p className="eyebrow">WHERE WE CAN START</p><h2>Situations We Can Discuss</h2></div><p>Every property comes with a different story. These guides can help you organize the facts and questions that matter before a conversation.</p></div><SituationGrid /><p className="section-link"><Link className="text-link" href="/sell-your-house-bakersfield">Compare Bakersfield home-selling options <ArrowRight size={17} /></Link></p><p className="section-link"><Link className="text-link" href="/sell-house-as-is-bakersfield">Read the Bakersfield guide to selling a house as-is <ArrowRight size={17} /></Link></p></section>
 
