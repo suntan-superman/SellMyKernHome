@@ -1,9 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import JsonLd from "./JsonLd";
-import PageHero from "./PageHero";
 import { expansionContent } from "@/content/expansion-markets";
 
-export default function MarketHome({ market, inquiryEnabled = false }) {
+export default function MarketHome({ market, homepageImage, inquiryEnabled = false }) {
   const content = expansionContent[market.id];
   const url = `https://${market.domain}`;
   const schema = { "@context": "https://schema.org", "@graph": [
@@ -12,7 +12,7 @@ export default function MarketHome({ market, inquiryEnabled = false }) {
   ] };
   return <main id="main-content">
     <JsonLd data={schema} />
-    <PageHero eyebrow={`${market.city.toUpperCase()} & ${market.area.toUpperCase()}`} title={content.headline} intro={content.intro} />
+    <section className="page-hero market-home-hero"><div className="content-shell market-home-hero-grid"><div><p className="eyebrow">{market.city.toUpperCase()} &amp; {market.area.toUpperCase()}</p><h1>{content.headline}</h1><p className="page-intro">{content.intro}</p></div><div className="market-home-hero-image"><Image src={homepageImage} alt="Residential home exterior" fill priority sizes="(max-width: 900px) 100vw, 46vw" /></div></div></section>
     {inquiryEnabled && <section className="section content-shell"><div className="section-heading"><div><p className="eyebrow">PRIVATE PROPERTY INQUIRY</p><h2>Tell us what you are considering</h2></div><p>Share the basics with authorized Workside administrators. There is no obligation to sell.</p></div><Link className="button" href="/contact" data-analytics-event="primary_cta_click" data-analytics-location="market_home">Tell Us About Your Property</Link></section>}
     <section id="local-information" className="section content-shell"><div className="section-heading"><div><p className="eyebrow">LOCAL INFORMATION</p><h2>Questions to consider before choosing a path</h2></div><p>Local information. Private exploration. No pressure.</p></div><div className="smkh-testimonial-grid">{content.sections.map((section) => <article className="smkh-testimonial" key={section.title}><h3>{section.title}</h3><p>{section.body}</p></article>)}</div></section>
     <section id="free-tools" className="section content-shell"><div className="section-heading"><div><p className="eyebrow">FREE TOOLS</p><h2>Compare your own numbers</h2></div><p>These tools run in your browser and do not require contact information.</p></div><div className="section-actions"><Link className="button button-secondary" href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link><Link className="button button-secondary" href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link><Link className="button button-secondary" href="/tools/which-selling-option-fits-me">Selling Options Quiz</Link></div></section>

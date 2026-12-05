@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAdminContext, isSameOriginRequest } from "@/lib/admin-session";
 import { revalidatePath } from "next/cache";
+import { homepageImagesFromSetting, isApprovedHomepageImageUrl } from "@/lib/homepage-images";
+import { saveHomepageImage } from "@/lib/homepage-image-store";
 
 export const dynamic = "force-dynamic";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -22,7 +24,8 @@ export async function GET(request) {
     auth.context.client.from("smkh_testimonials").select("id,quote,attribution,testimonial_date,status,sort_order,created_at,updated_at").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
   ]);
   if (settingsError || error) return NextResponse.json({ message: "Content storage is unavailable. Apply the SMKH public-content migration, then retry." }, { status: 503 });
-  return NextResponse.json({ homepageImage: settings?.value || "/images/craftsman-home-exterior-v2.webp", testimonials: testimonials || [] }, { headers: { "Cache-Control": "private, no-store" } });
+  const homepageImages = homepageImagesFromSetting(settings?.value);
+  return NextResponse.json({ homepageImages, homepageImage: homepageImages["kern-ca"], testimonials: testimonials || [] }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request) {
@@ -62,11 +65,12 @@ export async function POST(request) {
   }
   if (operation === "homepage-image") {
     const imageUrl = clean(body.imageUrl, 2000);
-    if (!imageUrl.startsWith("https://") || !imageUrl.includes("/storage/v1/object/public/smkh-site-content/homepage/")) return NextResponse.json({ message: "Choose an uploaded homepage image." }, { status: 422 });
-    const { error } = await auth.context.client.from("smkh_site_settings").upsert({ key: "homepage_image", value: imageUrl, updated_by: auth.context.userId, updated_at: new Date().toISOString() });
-    if (error) return NextResponse.json({ message: "The homepage image could not be updated. Apply the SMKH public-content migration, then retry." }, { status: 503 });
+    const marketId = clean(body.marketId || "kern-ca", 50);
+    if (!isApprovedHomepageImageUrl(imageUrl, marketId, process.env.NEXT_PUBLIC_SUPABASE_URL)) return NextResponse.json({ message: "Choose an uploaded image for the selected market." }, { status: 422 });
+    const saved = await saveHomepageImage(auth.context.client, { marketId, imageUrl, actorId: auth.context.userId });
+    if (!saved.ok) return NextResponse.json({ message: saved.conflict ? "Another image was published. Refresh and try again." : "The homepage image could not be updated." }, { status: saved.conflict ? 409 : 503 });
     revalidatePath("/");
-    return NextResponse.json({ ok: true, imageUrl });
+    return NextResponse.json({ ok: true, marketId, imageUrl });
   }
   return NextResponse.json({ message: "Unknown content operation." }, { status: 400 });
 }

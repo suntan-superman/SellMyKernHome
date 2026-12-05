@@ -25,9 +25,12 @@ const faqs = [
 
 export default async function HomePage() {
   const market = getDeploymentMarket();
-  if (market.id !== "kern-ca") return <MarketHome market={market} inquiryEnabled={getMarketRuntimeConfig().features.inquiry} />;
+  if (market.id !== "kern-ca") {
+    const { homepageImage } = await getPublicSiteContent(market.id);
+    return <MarketHome market={market} homepageImage={homepageImage} inquiryEnabled={getMarketRuntimeConfig().features.inquiry} />;
+  }
   const form = getSellerFormConfiguration();
-  const { homepageImage, testimonials } = await getPublicSiteContent();
+  const { homepageImage, testimonials } = await getPublicSiteContent(market.id);
   const websiteSchema = { "@context": "https://schema.org", "@graph": [
     { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: OPERATOR_NAME, alternateName: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.svg`, telephone: BUSINESS_PHONE_E164, brand: { "@type": "Brand", name: SITE_NAME }, contactPoint: { "@type": "ContactPoint", telephone: BUSINESS_PHONE_E164, contactType: "homeowner inquiries", availableLanguage: "English" }, description: "Workside Software operates SellMyKernHome.com as a homeowner inquiry and lead-generation service for Bakersfield and Kern County. It is not a real estate brokerage or property buyer.", areaServed: [{ "@type": "City", name: "Bakersfield", containedInPlace: { "@type": "AdministrativeArea", name: "Kern County, California" } }, { "@type": "AdministrativeArea", name: "Kern County, California" }] },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-US" },

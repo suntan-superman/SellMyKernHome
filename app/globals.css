@@ -3279,3 +3279,17 @@ summary:focus-visible {
 .smkh-content-form h3 { margin: .5rem 0; }
 .smkh-content-message { padding: .8rem 1rem; border-radius: .5rem; background: #edf4e8; color: #254b2f; }
 @media(max-width:640px) { .smkh-content-admin .admin-lead-row { display: grid; gap: .65rem; } .smkh-content-admin .admin-lead-meta { flex-wrap: wrap; } }
+
+.market-home-hero { padding: clamp(36px, 5vw, 72px) 0; }
+.market-home-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.market-home-hero h1 { font-size: clamp(3rem, 5.2vw, 5rem); }
+.market-home-hero-image { position: relative; min-height: clamp(300px, 37vw, 470px); overflow: hidden; border-radius: var(--radius); }
+.market-home-hero-image img { object-fit: cover; }
+@media (max-width: 900px) {
+  .market-home-hero-grid { grid-template-columns: 1fr; }
+  .market-home-hero-image { min-height: 340px; }
+}
+@media (max-width: 640px) {
+  .market-home-hero { padding: 36px 0; }
+  .market-home-hero-image { min-height: 250px; }
+}
