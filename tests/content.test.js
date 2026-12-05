@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { networkArticles } from "../content/network-articles.js";
+import { MARKET_ARTICLE_ROUTES } from "../content/article-routes.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
@@ -40,7 +42,7 @@ test("canonical origin and sitemap are permanently domain-scoped", () => {
   assert.match(read("app/sitemap.js"), /if \(!isIndexingEnabled\(\)\) return \[\]/);
   assert.match(read("next.config.js"), /sellmykernhome\.netlify\.app/);
 });
-test("only the approved as-is article can enter the sitemap", () => {
+test("published market articles enter the sitemap while the three older drafts remain unpublished", () => {
   const articles = read("content/articles.js");
   const sitemap = read("app/sitemap.js");
   const index = read("app/insights/page.js");
@@ -51,9 +53,9 @@ test("only the approved as-is article can enter the sitemap", () => {
   assert.equal((articles.match(/approvedForIndexing: true/g) || []).length, 1);
   assert.equal((articles.match(/approvedForIndexing: false/g) || []).length, 3);
   assert.match(articles, /slug: "sell-as-is-or-repair-bakersfield"[\s\S]*?approvedForIndexing: true/);
-  assert.match(sitemap, /filter\(\(article\) => article\.approvedForIndexing\)/);
+  assert.match(sitemap, /filter\(\(article\) => article\.approvedForIndexing/);
   assert.match(index, /<ArticleCards \/>/);
-  assert.match(cards, /filter\(\(article\) => article\.approvedForIndexing\)/);
+  assert.match(cards, /filter\(\(article\) => article\.approvedForIndexing/);
   assert.match(homepage, /<ArticleCards limit=\{3\} \/>/);
   assert.match(index, /id="articles"/);
   for (const href of ["/insights", "/insights#articles", "/tools/home-carrying-cost-calculator", "/tools/home-sale-net-proceeds-calculator", "/tools/which-selling-option-fits-me"]) assert.match(header, new RegExp(href.replace(/[/?]/g, "\\$&")));
@@ -61,7 +63,7 @@ test("only the approved as-is article can enter the sitemap", () => {
   assert.match(header, /aria-expanded=\{insightsOpen\}/);
   assert.match(header, /event\.key !== "Escape"/);
   assert.match(route, /export const dynamicParams = false/);
-  assert.match(route, /articles\.filter\(\(article\) => article\.approvedForIndexing\)/);
+  assert.match(route, /articles\.filter\(\(article\) => article\.approvedForIndexing/);
   assert.match(route, /if \(!article\?\.approvedForIndexing\) notFound\(\)/);
 });
 test("approved as-is article includes the authorized comparison, guidance, and role boundaries", () => {
@@ -77,6 +79,22 @@ test("approved as-is article includes the authorized comparison, guidance, and r
   assert.match(route, /"@type": "Article"/);
   assert.match(route, /SHORT_DISCLOSURE_TEXT/);
   assert.match(route, /metadata\.title = \{ absolute: article\.metaTitle \}/);
+});
+test("network guides are unique, market scoped, and match the public allowlist", () => {
+  assert.equal(networkArticles.length, 12);
+  assert.equal(new Set(networkArticles.map((article) => article.slug)).size, 12);
+  for (const marketId of ["kern-ca", "polk-fl", "hidalgo-tx", "baton-rouge-la"]) {
+    const marketArticles = networkArticles.filter((article) => article.marketId === marketId);
+    assert.equal(marketArticles.length, 3, marketId);
+    for (const article of marketArticles) {
+      assert.equal(article.approvedForIndexing, true);
+      assert.match(article.published, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(article.sections.length >= 5);
+      assert.ok(article.sources.every(([, url]) => url.startsWith("https://")));
+      if (marketId !== "kern-ca") assert.ok(MARKET_ARTICLE_ROUTES[marketId].includes(article.route || `/insights/${article.slug}`));
+    }
+  }
+  assert.equal(networkArticles.filter((article) => article.language === "es-US").length, 1);
 });
 test("net proceeds calculator is indexable, linked, structured, and accepts only the session transfer", () => {
   const page = read("app/tools/home-sale-net-proceeds-calculator/page.js");
@@ -435,7 +453,8 @@ test("Netlify production builds fail closed on PI identity and launch gates", ()
   assert.match(verification, /jsrvdryddojhkmjzotef/);
   assert.match(verification, /sroy@worksidesoftware\.com/);
   assert.match(verification, /Workside Software/);
-  assert.match(verification, /SMKH_NOTIFICATIONS_ENABLED[^\n]+"false"/);
+  assert.match(verification, /SMKH_NOTIFICATIONS_ENABLED/);
+  assert.match(verification, /RESEND_API_KEY/);
   assert.match(verification, /NEXT_PUBLIC_ROBOTS_INDEX[^\n]+"true"/);
   assert.match(verification, /NEXT_PUBLIC_GA_MEASUREMENT_ID/);
   assert.match(verification, /\^G-\[A-Z0-9\]\+\$/);

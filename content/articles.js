@@ -1,3 +1,5 @@
+import { networkArticles } from "./network-articles";
+
 export const articles = [
   {
     slug: "sell-as-is-or-repair-bakersfield",
@@ -81,8 +83,13 @@ export const articles = [
     sources: [["California Department of Real Estate: Disclosures in Real Property Transactions", "https://www.dre.ca.gov/files/pdf/re6.pdf"]],
     related: [["/sell-your-house-bakersfield", "Compare Bakersfield home-selling options"]],
   },
+  ...networkArticles,
 ];
 
-export function getArticle(slug) {
-  return articles.find((article) => article.slug === slug);
+export function isArticleForMarket(article, marketId) {
+  return article.marketId ? article.marketId === marketId : marketId === "kern-ca";
+}
+
+export function getArticle(slug, marketId = "kern-ca") {
+  return articles.find((article) => article.slug === slug && isArticleForMarket(article, marketId));
 }

@@ -25,7 +25,7 @@ export default async function AdminLeadPage({ params }) {
   const canEdit = ["owner", "admin", "operator"].includes(context.role);
   return <main id="main-content" className="admin-shell">
     <div className="admin-back-row"><Link className="text-link" href="/admin"><ArrowLeft size={17} /> All leads</Link><form method="post" action="/api/admin/logout"><button className="text-button" type="submit">Sign out</button></form></div>
-    <section className="admin-detail-heading"><div><p className="eyebrow">{MARKETS[lead.market_id]?.brand || "Unknown market"} · {lead.reference}</p><h1>{lead.first_name} {lead.last_name}</h1><p>{lead.property_address}, {lead.property_city}, {lead.property_zip}</p></div><span className={`status-pill status-${lead.status}`}>{statusLabel(lead.status)}</span></section>
+    <section className="admin-detail-heading"><div><p className="eyebrow">{MARKETS[lead.market_id]?.brand || "Unknown market"} · {lead.reference}{lead.is_test ? " · System test" : ""}</p><h1>{lead.first_name} {lead.last_name}</h1><p>{lead.property_address}, {lead.property_city}, {lead.property_zip}</p></div><span className={`status-pill status-${lead.status}`}>{statusLabel(lead.status)}</span></section>
     <div className="admin-detail-grid">
       <section className="admin-panel admin-lead-information">
         <h2>Inquiry details</h2>
@@ -42,7 +42,7 @@ export default async function AdminLeadPage({ params }) {
         <h3>Seller message</h3><p className="admin-message-copy">{display(lead.message)}</p>
         <div className="admin-pi-boundary"><ShieldCheck size={20} /><div><strong>Property Intelligence boundary</strong><p>Do not transfer this seller&apos;s identity, contact details, notes, or address to PI without separate authorization. Use the synthetic demonstration instead.</p><Link className="text-link" href="/admin/property-intelligence">Open synthetic PI demonstration</Link></div></div>
       </section>
-      <aside className="admin-panel"><h2>Follow-up</h2><AdminLeadForm lead={lead} canEdit={canEdit} /></aside>
+      <aside className="admin-panel"><h2>Follow-up</h2><AdminLeadForm lead={lead} canEdit={canEdit} canMarkTest={["owner", "admin"].includes(context.role)} /></aside>
     </div>
     <div className="admin-detail-grid admin-history-grid">
       <section className="admin-panel"><h2><Clock3 size={20} /> Audit history</h2>{events.length ? <ol className="admin-timeline">{events.map((event) => <li key={event.id}><div><strong>{statusLabel(event.action)}</strong><span>{formatDate(event.created_at)}</span></div><p>{event.after_state?.status ? `Status: ${statusLabel(event.after_state.status)}. ` : ""}{event.after_state?.notes_changed ? "Internal notes changed. " : ""}Attributed to {event.actor_kind}{event.actor_id ? ` (${event.actor_id.slice(0, 8)}…)` : ""}.</p></li>)}</ol> : <p>No audit events recorded.</p>}</section>

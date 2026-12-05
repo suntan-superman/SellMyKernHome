@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE_NAME } from "./lib/admin-shared";
 import { getDeploymentMarket, getMarketRuntimeConfig } from "./lib/markets";
+import { MARKET_ARTICLE_ROUTES } from "./content/article-routes";
 
 const publicAdminPaths = new Set(["/admin/login", "/api/admin/login"]);
 
@@ -13,7 +14,7 @@ function privateResponse(response) {
 export function proxy(request) {
   const pathname = request.nextUrl.pathname;
   if (getDeploymentMarket().id !== "kern-ca") {
-    const publicPaths = new Set(["/", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
+    const publicPaths = new Set(["/", "/insights", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me", ...(MARKET_ARTICLE_ROUTES[getDeploymentMarket().id] || [])]);
     const inquiryEnabled = getMarketRuntimeConfig().features.inquiry;
     if (getMarketRuntimeConfig().features.chat) publicPaths.add("/api/homeowner-chat");
     if (inquiryEnabled) ["/contact", "/privacy-policy", "/terms", "/thank-you", "/api/leads"].forEach((path) => publicPaths.add(path));
@@ -26,6 +27,7 @@ export function proxy(request) {
   const adminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const adminApi = pathname.startsWith("/api/admin/");
   if (!adminPath && !adminApi) return NextResponse.next();
+  if (pathname === "/api/admin/network-report") return privateResponse(NextResponse.next());
   if (publicAdminPaths.has(pathname)) return privateResponse(NextResponse.next());
 
   const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;

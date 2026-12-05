@@ -66,6 +66,7 @@ export default function Header({ inquiryEnabled = false }) {
             </div>
           </div>}
           {PUBLIC_MARKET.id === "kern-ca" && links.slice(3).map(([href, label]) => <Link href={href} key={href} onClick={closeNavigation}>{label}</Link>)}
+          {PUBLIC_MARKET.id !== "kern-ca" && <Link href="/insights" onClick={closeNavigation}>Insights</Link>}
           {PUBLIC_MARKET.id !== "kern-ca" && inquiryEnabled && <Link href="/contact" onClick={closeNavigation}>Contact</Link>}
           {PUBLIC_MARKET.id === "kern-ca" && <Link className="button nav-cta" href="/#property-form" data-analytics-event="primary_cta_click" data-analytics-location="header" onClick={closeNavigation}>Tell Us About Your Property</Link>}
         </nav>

@@ -79,7 +79,8 @@ if (!publishableKey.startsWith("sb_publishable_")) fail("the Supabase publishabl
 if (!secretKey.startsWith("sb_secret_")) fail("the server-only Supabase secret key format is invalid.");
 if (siteUrl !== expected.siteUrl) fail("NEXT_PUBLIC_SITE_URL is not the production domain.");
 if (adminBaseUrl !== expected.siteUrl) fail("SMKH_ADMIN_BASE_URL is not the production domain.");
-if (process.env.SMKH_NOTIFICATIONS_ENABLED !== "false") fail("notifications must remain disabled.");
+if (!["true", "false"].includes(process.env.SMKH_NOTIFICATIONS_ENABLED)) fail("notification delivery must be explicitly configured.");
+if (process.env.SMKH_NOTIFICATIONS_ENABLED === "true" && (!process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim())) fail("notification delivery is incomplete.");
 if ((process.env.SMKH_PARTNER_DELIVERY_ENABLED || "false") !== "false") fail("external partner delivery must remain disabled.");
 if ((process.env.SMKH_APPROVED_SHARING_RECIPIENTS || "[]").trim() !== "[]") fail("approved sharing recipients must remain empty for this release.");
 if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("search indexing must be enabled for this approved release.");
@@ -139,5 +140,5 @@ if (!suppressionResponse.ok) fail("the SMKH sharing-suppression RPC is unavailab
 if (typeof (await suppressionResponse.json()) !== "boolean") fail("the SMKH sharing-suppression RPC returned an invalid response.");
 
 console.log(
-  `Production configuration verified for ${expected.projectRef}, ${expected.ownerDisplayName}, notifications disabled, and indexing enabled.`,
+  `Production configuration verified for ${expected.projectRef}, ${expected.ownerDisplayName}, notifications=${process.env.SMKH_NOTIFICATIONS_ENABLED}, and indexing enabled.`,
 );

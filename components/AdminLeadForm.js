@@ -16,7 +16,7 @@ function isoOrEmpty(value) {
   return value ? new Date(value).toISOString() : "";
 }
 
-export default function AdminLeadForm({ lead, canEdit }) {
+export default function AdminLeadForm({ lead, canEdit, canMarkTest = false }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -33,6 +33,7 @@ export default function AdminLeadForm({ lead, canEdit }) {
         body: JSON.stringify({
           status: form.get("status"),
           internalNotes: form.get("internalNotes"),
+          ...(canMarkTest ? { isTest: form.get("isTest") === "on" } : {}),
           followUpAt: isoOrEmpty(form.get("followUpAt")),
           lastContactedAt: isoOrEmpty(form.get("lastContactedAt")),
         }),
@@ -59,6 +60,7 @@ export default function AdminLeadForm({ lead, canEdit }) {
     <input id="admin-last-contacted" name="lastContactedAt" type="datetime-local" defaultValue={localDateTime(lead.last_contacted_at)} disabled={!canEdit || busy} />
     <label htmlFor="admin-notes">Internal notes</label>
     <textarea id="admin-notes" name="internalNotes" rows="10" maxLength="10000" defaultValue={lead.internal_notes || ""} disabled={!canEdit || busy} />
+    {canMarkTest && <label className="admin-test-flag"><input type="checkbox" name="isTest" defaultChecked={lead.is_test} disabled={busy} /> Mark as a system test inquiry. Test inquiries are excluded from commercial counts.</label>}
     {!canEdit ? <p className="admin-form-note">This membership has read-only access.</p> : null}
     {message ? <p className="admin-form-message" role="status">{message}</p> : null}
     <button className="button" type="submit" disabled={!canEdit || busy}>{busy ? <><LoaderCircle className="spin" size={18} /> Saving…</> : <><Save size={18} /> Save follow-up</>}</button>

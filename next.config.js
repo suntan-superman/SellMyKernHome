@@ -28,6 +28,7 @@ const nextConfig = {
       { source: "/admin/:path*", headers: privateIndexingHeaders },
       { source: "/api/:path*", headers: privateIndexingHeaders },
       { source: "/thank-you", headers: privateIndexingHeaders },
+      { source: "/es/guias/vender-casa-condado-hidalgo", headers: [{ key: "Content-Language", value: "es-US" }] },
       { source: "/(.*)", headers: securityHeaders },
     ];
   },
