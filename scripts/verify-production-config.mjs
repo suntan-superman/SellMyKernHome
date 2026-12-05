@@ -18,6 +18,9 @@ if (!isNetlifyProduction) {
 
 // Expansion deployments fail before any Kern-specific production checks run.
 const deploymentMarket = assertMarketReady();
+if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() !== deploymentMarket.ga4MeasurementId) {
+  fail(`the GA4 measurement ID is missing or does not match ${deploymentMarket.id}.`);
+}
 if (deploymentMarket.id !== "kern-ca") {
   if (process.env.NEXT_PUBLIC_SITE_URL !== `https://${deploymentMarket.domain}`) fail("the expansion site URL does not match its market domain.");
   if (!["true", "false"].includes(process.env.NEXT_PUBLIC_ROBOTS_INDEX)) fail("expansion indexing must be explicitly configured.");

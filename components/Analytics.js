@@ -48,6 +48,7 @@ export default function Analytics({ measurementId }) {
     if (!measurementId) return;
     if (excluded) {
       if (window.gtag) updateConsent("denied");
+      window.__smkhPendingAnalyticsEvents = [];
       setCollectionDisabled(measurementId, true);
       setReady(false);
       setConsent(null);
@@ -71,6 +72,10 @@ export default function Analytics({ measurementId }) {
         window.gtag("config", measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
         window.__smkhGaInitialized = true;
       }
+      if (window.localStorage.getItem(consentKey) === "granted") {
+        for (const [eventName, params] of window.__smkhPendingAnalyticsEvents || []) window.gtag("event", eventName, params);
+      }
+      window.__smkhPendingAnalyticsEvents = [];
       setReady(true);
     };
     const existing = document.getElementById("smkh-ga4-script");
@@ -108,6 +113,7 @@ export default function Analytics({ measurementId }) {
     setCollectionDisabled(measurementId, value !== "granted");
     updateConsent(value);
     if (value !== "granted") clearAnalyticsCookies();
+    if (value !== "granted") window.__smkhPendingAnalyticsEvents = [];
     setConsent(value);
   }
 
@@ -116,6 +122,7 @@ export default function Analytics({ measurementId }) {
     setCollectionDisabled(measurementId, true);
     updateConsent("denied");
     clearAnalyticsCookies();
+    window.__smkhPendingAnalyticsEvents = [];
     setReady(false);
     setConsent("unset");
   }

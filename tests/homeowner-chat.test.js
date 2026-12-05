@@ -52,6 +52,7 @@ test("server proxy keeps Merxus credentials private and hashes the client addres
 test("chat GA4 events remain consent-gated and accept no question or response fields", () => {
   const calls = [];
   global.window = {
+    __smkhGaInitialized: true,
     localStorage: { getItem: () => "granted" },
     gtag: (...args) => calls.push(args),
   };

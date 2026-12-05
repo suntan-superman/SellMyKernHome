@@ -40,7 +40,7 @@ test("decimal expenses use currency-safe cents and holding months clamp to 1 thr
 
 test("carrying calculator analytics require consent and discard financial values", () => {
   const calls = [];
-  global.window = { localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
+  global.window = { __smkhGaInitialized: true, localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
   track("carrying_calculator_transfer", { location: "carrying_cost_calculator", destination: "/tools/home-sale-net-proceeds-calculator", mortgage: 1800, holdingTotal: 15900, months: 6 });
   assert.equal(calls.length, 0);
   global.window.localStorage.getItem = () => "granted";

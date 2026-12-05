@@ -69,7 +69,7 @@ test("negative and invalid inputs normalize safely without invalid arithmetic", 
 
 test("calculator analytics require consent and discard financial values", () => {
   const calls = [];
-  global.window = { localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
+  global.window = { __smkhGaInitialized: true, localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
   track("calculator_interaction", { location: "net_proceeds_calculator", salePrice: 320000, mortgagePayoff: 100000 });
   assert.equal(calls.length, 0);
 

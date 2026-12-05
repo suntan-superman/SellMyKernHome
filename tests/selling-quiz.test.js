@@ -40,7 +40,7 @@ test("quiz summary contains the six selected labels and no URL encoding", () => 
 
 test("quiz analytics require consent and discard answer fields", () => {
   const calls = [];
-  global.window = { localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
+  global.window = { __smkhGaInitialized: true, localStorage: { getItem: () => "denied" }, gtag: (...args) => calls.push(args) };
   track("selling_quiz_complete", { location: "selling_options_quiz", condition: "major", inheritance: "resolving", mortgage: "possible-liens" });
   assert.equal(calls.length, 0);
   global.window.localStorage.getItem = () => "granted";

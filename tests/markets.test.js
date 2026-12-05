@@ -38,6 +38,17 @@ test("new markets have no inherited analytics, chat endpoint, or lead sharing", 
   assert.equal(config.features.inquiry, false);
 });
 
+test("each site accepts only its own approved GA4 measurement ID", () => {
+  for (const market of Object.values(MARKETS)) {
+    const environment = { WORKSIDE_MARKET_ID: market.id, NEXT_PUBLIC_WORKSIDE_MARKET_ID: market.id, NEXT_PUBLIC_SITE_URL: `https://${market.domain}`, NEXT_PUBLIC_GA_MEASUREMENT_ID: market.ga4MeasurementId };
+    assert.equal(getMarketRuntimeConfig(environment).ga4MeasurementId, market.ga4MeasurementId);
+    assert.equal(assertMarketReady(environment).id, market.id);
+    const wrong = { ...environment, NEXT_PUBLIC_GA_MEASUREMENT_ID: MARKETS[market.id === "kern-ca" ? "polk-fl" : "kern-ca"].ga4MeasurementId };
+    assert.equal(getMarketRuntimeConfig(wrong).ga4MeasurementId, null);
+    assert.throws(() => assertMarketReady(wrong), /GA4 measurement ID/);
+  }
+});
+
 test("each expansion market has distinct local educational content and official resources", () => {
   for (const id of ["polk-fl", "hidalgo-tx", "baton-rouge-la"]) {
     const market = MARKETS[id];

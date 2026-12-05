@@ -32,7 +32,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
+  const gaId = getMarketRuntimeConfig().ga4MeasurementId;
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         {PUBLIC_MARKET.id === "kern-ca" && <HomeownerChat />}
-        <Analytics measurementId={PUBLIC_MARKET.id === "kern-ca" ? gaId : ""} />
+        <Analytics measurementId={gaId} />
       </body>
     </html>
   );
