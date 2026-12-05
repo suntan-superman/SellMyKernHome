@@ -30,7 +30,8 @@ if (deploymentMarket.id !== "kern-ca") {
       fetch(`${expected.supabaseUrl}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY } }),
       fetch(`${expected.supabaseUrl}/auth/v1/admin/users?page=1&per_page=1`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}` } }),
     ]);
-    if (!publicProbe.ok || !serverProbe.ok) fail("PI project credentials failed read-only verification.");
+    if (!publicProbe.ok) fail("PI publishable key failed read-only Auth verification.");
+    if (!serverProbe.ok) fail("PI server key failed read-only Auth Admin verification.");
     if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || !process.env.TURNSTILE_SECRET_KEY?.trim()) fail("Turnstile is unavailable.");
     if ((process.env.RATE_LIMIT_HMAC_SECRET || "").length < 32) fail("durable rate limiting is unavailable.");
     if (process.env.SMKH_ADMIN_BASE_URL !== expected.siteUrl) fail("Admin notifications must link to the existing Workside Admin.");
