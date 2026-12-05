@@ -3,15 +3,16 @@ import CarryingCostCalculator from "@/components/CarryingCostCalculator";
 import JsonLd from "@/components/JsonLd";
 import LeadGenerationDisclosure from "@/components/LeadGenerationDisclosure";
 import PageHero from "@/components/PageHero";
-import { SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
+import { PUBLIC_MARKET, SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
 
 const path = "/tools/home-carrying-cost-calculator";
-const title = "Home Carrying Cost Calculator | Bakersfield & Kern County";
-const description = "Free home carrying cost calculator for Bakersfield homeowners. Estimate monthly mortgage, taxes, insurance, utilities, maintenance, and total holding costs.";
+const title = PUBLIC_MARKET.id === "kern-ca" ? "Home Carrying Cost Calculator | Bakersfield & Kern County" : `Home Carrying Cost Calculator | ${PUBLIC_MARKET.area}`;
+const description = PUBLIC_MARKET.id === "kern-ca" ? "Free home carrying cost calculator for Bakersfield homeowners. Estimate monthly mortgage, taxes, insurance, utilities, maintenance, and total holding costs." : `Estimate monthly and total home carrying costs in ${PUBLIC_MARKET.area} using your own figures.`;
 
 export const metadata = { ...buildPageMetadata({ title, description, path }), title: { absolute: title } };
 
 export default function HomeCarryingCostCalculatorPage() {
+  if (PUBLIC_MARKET.id !== "kern-ca") return <main id="main-content" className="calculator-page carrying-page"><PageHero eyebrow="FREE HOME-SELLING TOOL" title="Home Carrying Cost Calculator" intro="Estimate the cost of keeping a property using your own figures. Entries stay in your browser; defaults are hypothetical, not local averages." /><div className="content-shell"><CarryingCostCalculator /></div><section className="calculator-support content-shell"><div className="calculator-operator-disclosure"><p>Operated by Workside Software as an educational homeowner service. No valuation, transaction, or professional advice is provided.</p></div><nav className="calculator-related" aria-label="Related tools"><h2>Related tools</h2><ul className="related-links"><li><Link href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link></li><li><Link href="/tools/which-selling-option-fits-me">Selling Options Quiz</Link></li></ul></nav></section></main>;
   const schema = { "@context": "https://schema.org", "@type": "WebApplication", name: "Home Carrying Cost Calculator", description, url: absoluteUrl(path), applicationCategory: "FinanceApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript for interactive calculations", publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") } };
   return <main id="main-content" className="calculator-page carrying-page">
     <JsonLd data={schema} />

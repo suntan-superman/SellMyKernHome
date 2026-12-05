@@ -4,11 +4,11 @@ import LeadGenerationDisclosure from "@/components/LeadGenerationDisclosure";
 import NetProceedsCalculator from "@/components/NetProceedsCalculator";
 import PageHero from "@/components/PageHero";
 import { SHORT_DISCLOSURE_TEXT } from "@/lib/disclosures";
-import { OPERATOR_DISCLOSURE, SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
+import { OPERATOR_DISCLOSURE, PUBLIC_MARKET, SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
 
 const path = "/tools/home-sale-net-proceeds-calculator";
-const title = "Home Sale Net Proceeds Calculator | Bakersfield CA";
-const description = "Free Bakersfield home sale proceeds calculator. Compare estimated as-is selling proceeds with repairing and listing. Adjust costs and see the difference.";
+const title = PUBLIC_MARKET.id === "kern-ca" ? "Home Sale Net Proceeds Calculator | Bakersfield CA" : `Home Sale Net Proceeds Calculator | ${PUBLIC_MARKET.area}`;
+const description = PUBLIC_MARKET.id === "kern-ca" ? "Free Bakersfield home sale proceeds calculator. Compare estimated as-is selling proceeds with repairing and listing. Adjust costs and see the difference." : `Compare hypothetical net proceeds from repairing and listing versus selling as-is in ${PUBLIC_MARKET.area}. Enter your own assumptions.`;
 
 export const metadata = {
   ...buildPageMetadata({ title, description, path }),
@@ -16,6 +16,7 @@ export const metadata = {
 };
 
 export default function NetProceedsCalculatorPage() {
+  if (PUBLIC_MARKET.id !== "kern-ca") return <main id="main-content" className="calculator-page"><PageHero eyebrow="FREE HOME-SELLING TOOL" title="Home Sale Net Proceeds Calculator" intro="Compare your own repair, selling, carrying, and payoff assumptions. This browser-only estimate is not an appraisal or offer." /><div className="content-shell"><NetProceedsCalculator inquiryEnabled={false} /></div><section className="calculator-support content-shell"><div className="calculator-operator-disclosure"><p>{OPERATOR_DISCLOSURE}</p><p>Actual proceeds depend on property facts and written terms. Selling expenses and commissions are negotiable. Seek independent professional advice when needed.</p></div><nav className="calculator-related" aria-label="Related tools"><h2>Related tools</h2><ul className="related-links"><li><Link href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link></li><li><Link href="/tools/which-selling-option-fits-me">Selling Options Quiz</Link></li></ul></nav></section></main>;
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",

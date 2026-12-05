@@ -14,12 +14,14 @@ test("deployment market is selected by trusted configuration and Kern stays the 
   assert.throws(() => getDeploymentMarket({ WORKSIDE_MARKET_ID: "unknown" }), /Unknown WORKSIDE_MARKET_ID/);
 });
 
-test("expansion markets cannot launch before local content and routing are complete", () => {
+test("expansion sites require matching trusted server and public market settings", () => {
   for (const id of ["polk-fl", "hidalgo-tx", "baton-rouge-la"]) {
-    assert.throws(() => assertMarketReady({ WORKSIDE_MARKET_ID: id }), /not ready for public deployment/);
+    assert.throws(() => assertMarketReady({ WORKSIDE_MARKET_ID: id }), /matching public brand identifier/);
+    assert.equal(assertMarketReady({ WORKSIDE_MARKET_ID: id, NEXT_PUBLIC_WORKSIDE_MARKET_ID: id, NEXT_PUBLIC_SITE_URL: `https://${MARKETS[id].domain}` }).id, id);
   }
   assert.equal(assertMarketReady({ WORKSIDE_MARKET_ID: "kern-ca", NEXT_PUBLIC_SITE_URL: "https://sellmykernhome.com" }).id, "kern-ca");
   assert.throws(() => assertMarketReady({ NEXT_PUBLIC_SITE_URL: "https://example.com" }), /must use/);
+  assert.throws(() => assertMarketReady({ NEXT_PUBLIC_WORKSIDE_MARKET_ID: "polk-fl" }), /branding must match/);
 });
 
 test("market records preserve real geography and do not borrow Kern phone routing", () => {

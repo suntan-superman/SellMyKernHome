@@ -35,7 +35,8 @@ test("crawl controls keep production indexing behind an explicit release gate", 
   assert.match(privacy, /path: "\/privacy-policy", indexable: false/);
 });
 test("canonical origin and sitemap are permanently domain-scoped", () => {
-  assert.match(read("lib/site.js"), /https:\/\/sellmykernhome\.com/);
+  assert.match(read("lib/markets.js"), /domain: "sellmykernhome\.com"/);
+  assert.match(read("lib/site.js"), /SITE_URL = `https:\/\/\$\{PUBLIC_MARKET\.domain\}`/);
   assert.match(read("app/sitemap.js"), /if \(!isIndexingEnabled\(\)\) return \[\]/);
   assert.match(read("next.config.js"), /sellmykernhome\.netlify\.app/);
 });

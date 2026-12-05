@@ -5,6 +5,7 @@ import { checkRateLimit, getRequestIp, verifyTurnstile } from "@/lib/rateLimit";
 import { passesHoneypot, validateSellerLead } from "@/lib/validation";
 import { SITE_URL } from "@/lib/site";
 import { getPartnerDeliveryConfiguration } from "@/lib/partner-config";
+import { getDeploymentMarket } from "@/lib/markets";
 
 function isAllowedOrigin(request) {
   const origin = request.headers.get("origin"); if (!origin) return true;
@@ -17,6 +18,8 @@ function isAllowedOrigin(request) {
   } catch { return false; }
 }
 export async function POST(request) {
+  const market = getDeploymentMarket();
+  if (!market.available || (market.id !== "kern-ca" && !market.leadEnabled)) return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
   if (!isAllowedOrigin(request)) return NextResponse.json({ message: "Request origin was not accepted." }, { status: 403 });
   if (Number(request.headers.get("content-length") || 0) > 32 * 1024) return NextResponse.json({ message: "The request is too large." }, { status: 413 });
   const ip = getRequestIp(request), client = createServiceClient();

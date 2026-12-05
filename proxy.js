@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE_NAME } from "./lib/admin-shared";
+import { getDeploymentMarket } from "./lib/markets";
 
 const publicAdminPaths = new Set(["/admin/login", "/api/admin/login"]);
 
@@ -11,6 +12,11 @@ function privateResponse(response) {
 
 export function proxy(request) {
   const pathname = request.nextUrl.pathname;
+  if (getDeploymentMarket().id !== "kern-ca") {
+    const publicPaths = new Set(["/", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
+    if (pathname === "/api/leads") return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
+    if (!publicPaths.has(pathname)) return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
+  }
   const adminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const adminApi = pathname.startsWith("/api/admin/");
   if (!adminPath && !adminApi) return NextResponse.next();
@@ -26,5 +32,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|images/).*)"],
 };

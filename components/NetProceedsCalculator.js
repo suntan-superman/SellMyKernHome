@@ -44,7 +44,7 @@ function LineItem({ label, cents, subtraction = false, total = false }) {
   return <li className={total ? "calculation-total" : undefined}><span>{label}</span><strong>{prefix}{formatUsd(Math.abs(cents))}</strong></li>;
 }
 
-export default function NetProceedsCalculator() {
+export default function NetProceedsCalculator({ inquiryEnabled = true }) {
   const [values, setValues] = useState(DEFAULT_NET_PROCEEDS_INPUTS);
   const [transferNotice, setTransferNotice] = useState(null);
   const viewTracked = useRef(false);
@@ -136,7 +136,7 @@ export default function NetProceedsCalculator() {
       </div>
       <p className="calculator-insight"><strong>Why net proceeds matter:</strong> A higher selling price does not necessarily produce a higher net result after repairs, selling expenses, carrying costs, and payoffs.</p>
       <p className="calculator-disclaimer">This calculator provides hypothetical estimates based on the numbers you enter. It is not an appraisal, purchase offer, guarantee, or real estate, legal, tax, or financial advice. Actual proceeds depend on the property, transaction terms, closing costs, taxes, liens, and other expenses. Selling expenses, including real estate commissions, are negotiable.</p>
-      <div className="calculator-actions"><button className="button button-secondary print-button" type="button" onClick={() => window.print()}><Printer size={17} /> Print Summary</button><Link className="button" href="/#property-form" data-analytics-event="calculator_cta_click" data-analytics-location="net_proceeds_results">Want to explore your selling options? Tell us about your property.</Link></div>
+      <div className="calculator-actions"><button className="button button-secondary print-button" type="button" onClick={() => window.print()}><Printer size={17} /> Print Summary</button>{inquiryEnabled && <Link className="button" href="/#property-form" data-analytics-event="calculator_cta_click" data-analytics-location="net_proceeds_results">Want to explore your selling options? Tell us about your property.</Link>}</div>
       <p className="no-obligation">No obligation to sell.</p>
       <details className="calculation-details">
         <summary>View calculation details</summary>

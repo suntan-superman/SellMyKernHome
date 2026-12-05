@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getDeploymentMarket } from "./lib/markets.js";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,6 +32,7 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    if (getDeploymentMarket().id !== "kern-ca") return [];
     return [
       {
         source: "/:path*",

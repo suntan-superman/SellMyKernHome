@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import PhoneLink from "./PhoneLink";
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_SERVICE_LABEL } from "@/lib/site";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_SERVICE_LABEL, PUBLIC_MARKET } from "@/lib/site";
 import { SHORT_DISCLOSURE_TEXT } from "@/lib/disclosures";
 
 export default function Footer() {
+  if (PUBLIC_MARKET.id !== "kern-ca") return <footer className="site-footer"><div className="footer-grid"><div className="footer-brand"><Logo light /><p>A homeowner education service for {PUBLIC_MARKET.area}, {PUBLIC_MARKET.state}, operated by Workside Software. Workside is not a brokerage or home buyer.</p></div><div><h2>Explore</h2><Link href="/#local-information">Local Information</Link><Link href="/#free-tools">Free Tools</Link><Link href="/#independent-resources">Independent Resources</Link></div><div><h2>Tools</h2><Link href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link><Link href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link><Link href="/tools/which-selling-option-fits-me">Selling Options Quiz</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {PUBLIC_MARKET.brand}.</span><span>Operated by Workside Software. No buyer or seller representation.</span></div></footer>;
   return <footer className="site-footer">
     <div className="footer-grid">
       <div className="footer-brand"><Logo light /><p>A homeowner inquiry and lead-generation service for Bakersfield and Kern County, operated by Workside Software. Not a real estate brokerage or property buyer.</p></div>
