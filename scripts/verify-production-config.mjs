@@ -21,9 +21,28 @@ const deploymentMarket = assertMarketReady();
 if (deploymentMarket.id !== "kern-ca") {
   if (process.env.NEXT_PUBLIC_SITE_URL !== `https://${deploymentMarket.domain}`) fail("the expansion site URL does not match its market domain.");
   if (!["true", "false"].includes(process.env.NEXT_PUBLIC_ROBOTS_INDEX)) fail("expansion indexing must be explicitly configured.");
-  if (process.env.SMKH_NOTIFICATIONS_ENABLED !== "false") fail("expansion notifications must remain disabled.");
+  if (process.env.SMKH_LEAD_INTAKE_ENABLED === "true") {
+    if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("lead intake requires an operational indexed custom domain.");
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL !== expected.supabaseUrl) fail("expansion lead storage must use PropertyIntelligence.");
+    if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_")) fail("PI publishable key is unavailable.");
+    if (!process.env.SUPABASE_SECRET_KEY?.startsWith("sb_secret_")) fail("PI server key is unavailable.");
+    const [publicProbe, serverProbe] = await Promise.all([
+      fetch(`${expected.supabaseUrl}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY } }),
+      fetch(`${expected.supabaseUrl}/auth/v1/admin/users?page=1&per_page=1`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}` } }),
+    ]);
+    if (!publicProbe.ok || !serverProbe.ok) fail("PI project credentials failed read-only verification.");
+    if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || !process.env.TURNSTILE_SECRET_KEY?.trim()) fail("Turnstile is unavailable.");
+    if ((process.env.RATE_LIMIT_HMAC_SECRET || "").length < 32) fail("durable rate limiting is unavailable.");
+    if (process.env.SMKH_ADMIN_BASE_URL !== expected.siteUrl) fail("Admin notifications must link to the existing Workside Admin.");
+  }
+  if (!["true", "false"].includes(process.env.SMKH_NOTIFICATIONS_ENABLED)) fail("notification delivery must be explicitly configured.");
+  if (process.env.SMKH_NOTIFICATIONS_ENABLED === "true") {
+    if (process.env.SMKH_LEAD_INTAKE_ENABLED !== "true") fail("notifications require active intake.");
+    if (process.env.LEAD_NOTIFICATION_EMAIL?.toLowerCase() !== expected.ownerEmail) fail("notifications must go to the Workside owner only.");
+    if (!process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim()) fail("notification delivery is incomplete.");
+  }
   if ((process.env.SMKH_PARTNER_DELIVERY_ENABLED || "false") !== "false") fail("external partner delivery must remain disabled.");
-  console.log(`Production configuration verified for ${deploymentMarket.id} with intake, chat, and notifications disabled; indexing is ${process.env.NEXT_PUBLIC_ROBOTS_INDEX}.`);
+  console.log(`Production configuration verified for ${deploymentMarket.id}; indexing=${process.env.NEXT_PUBLIC_ROBOTS_INDEX}, intake=${process.env.SMKH_LEAD_INTAKE_ENABLED === "true"}, notifications=${process.env.SMKH_NOTIFICATIONS_ENABLED}.`);
   process.exit(0);
 }
 

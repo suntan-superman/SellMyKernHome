@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { buildSellingQuizSummary, getSellingQuizResult, SELLING_QUIZ_CONTEXT_KEY, sellingQuizQuestions } from "@/lib/selling-quiz";
 
-export default function SellingOptionsQuiz({ inquiryEnabled = true }) {
+export default function SellingOptionsQuiz({ inquiryEnabled = true, inquiryHref = "/#property-form" }) {
   const [answers, setAnswers] = useState({});
   const [step, setStep] = useState(0);
   const [result, setResult] = useState(null);
@@ -61,7 +61,7 @@ export default function SellingOptionsQuiz({ inquiryEnabled = true }) {
       <label className="check-field"><input type="checkbox" checked={includeContext} onChange={(event) => setIncludeContext(event.target.checked)} /><span>Include my quiz answers with my inquiry.</span></label>
       {includeContext ? <div className="quiz-summary-preview"><label htmlFor="quiz-summary">Review or edit the summary before continuing</label><textarea id="quiz-summary" rows="8" maxLength="800" value={contextSummary} onChange={(event) => setContextSummary(event.target.value)} /><small>This stays in this browser session and is submitted only if you complete the existing inquiry form under its displayed consent requirements.</small></div> : null}
     </div>
-    <div className="quiz-actions"><button className="button button-secondary" type="button" onClick={restart}><RotateCcw size={17} /> Restart quiz</button>{inquiryEnabled && <Link className="button" href="/#property-form" onClick={prepareInquiry}>Tell Us About Your Property <ArrowRight size={17} /></Link>}</div>
+    <div className="quiz-actions"><button className="button button-secondary" type="button" onClick={restart}><RotateCcw size={17} /> Restart quiz</button>{inquiryEnabled && <Link className="button" href={inquiryHref} onClick={prepareInquiry}>Tell Us About Your Property <ArrowRight size={17} /></Link>}</div>
   </section>;
 
   return <section className="quiz-shell" aria-labelledby="quiz-question">

@@ -14,6 +14,7 @@ import {
   SHARING_NOTICE_SHA256,
   SHARING_NOTICE_TEXT,
   SHARING_NOTICE_VERSION,
+  getPrivacyNotice,
 } from "../lib/consent-notices.js";
 
 const sha256 = (value) => createHash("sha256").update(value, "utf8").digest("hex");
@@ -28,6 +29,15 @@ test("immutable consent notice hashes match the exact source-controlled text", (
   assert.match(SHARING_NOTICE_VERSION, /^smkh-external-sharing-consent-\d{4}-\d{2}-\d{2}-v\d+$/);
   assert.match(PRIVACY_REQUEST_NOTICE_VERSION, /^smkh-do-not-sell-share-request-\d{4}-\d{2}-\d{2}-v\d+$/);
   assert.doesNotMatch(`${PRIVACY_NOTICE_VERSION}\n${SHARING_NOTICE_VERSION}\n${MARKETING_NOTICE_VERSION}\n${PRIVACY_REQUEST_NOTICE_VERSION}`, /draft/i);
+});
+
+test("each expansion consent notice has immutable market-specific evidence", () => {
+  for (const [id, domain] of [["polk-fl", "sellmypolkcountyhome.com"], ["hidalgo-tx", "sellmyhidalgohome.com"], ["baton-rouge-la", "sellmybatonrougehome.com"]]) {
+    const notice = getPrivacyNotice(id);
+    assert.equal(sha256(notice.text), notice.sha256);
+    assert.ok(notice.text.includes(domain));
+    assert.match(notice.text, /does not authorize external sharing or automated marketing/);
+  }
 });
 
 test("current notices separate first-party intake, sharing, automated marketing, and opt-out", () => {

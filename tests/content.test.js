@@ -444,9 +444,9 @@ test("seller endpoint validates before server-side lead creation", () => {
   const route = read("app/api/leads/route.js");
   assert.match(route, /candidate === requestOrigin/);
   assert.match(route, /candidate === new URL\(SITE_URL\)\.origin/);
-  assert.match(route, /validateSellerLead\(input\)/);
+  assert.match(route, /validateSellerLead\(input, market\.id\)/);
   assert.match(route, /passesHoneypot\(validation\.data\)/);
-  assert.match(route, /verifyTurnstile\(input\.turnstileToken, ip\)/);
+  assert.match(route, /verifyTurnstile\(input\.turnstileToken, ip, market\.id/);
   assert.match(route, /createSellerLead\(validation\.data, \{ partner \}\)/);
 });
 

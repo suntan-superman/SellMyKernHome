@@ -4,6 +4,7 @@ import LeadGenerationDisclosure from "@/components/LeadGenerationDisclosure";
 import PageHero from "@/components/PageHero";
 import SellingOptionsQuiz from "@/components/SellingOptionsQuiz";
 import { PUBLIC_MARKET, SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
+import { getMarketRuntimeConfig } from "@/lib/markets";
 
 const path = "/tools/which-selling-option-fits-me";
 const title = PUBLIC_MARKET.id === "kern-ca" ? "Which Home Selling Option Fits Me? | Bakersfield CA" : `Which Home Selling Option Fits Me? | ${PUBLIC_MARKET.area}`;
@@ -12,7 +13,7 @@ const description = PUBLIC_MARKET.id === "kern-ca" ? "Take our free home selling
 export const metadata = { ...buildPageMetadata({ title, description, path }), title: { absolute: title } };
 
 export default function SellingOptionsQuizPage() {
-  if (PUBLIC_MARKET.id !== "kern-ca") return <main id="main-content" className="quiz-page"><PageHero eyebrow="FREE HOME-SELLING TOOL" title="Which Selling Option Fits Me?" intro="Answer six questions about condition, ownership, timing, and priorities. Results are educational and your answers remain in this browser." /><div className="content-shell"><SellingOptionsQuiz inquiryEnabled={false} /></div><section className="calculator-support content-shell"><div className="calculator-operator-disclosure"><p>Workside Software operates this homeowner information service. The quiz does not provide an offer, valuation, or professional advice.</p></div><nav className="calculator-related" aria-label="Related tools"><h2>Related tools</h2><ul className="related-links"><li><Link href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link></li><li><Link href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link></li></ul></nav></section></main>;
+  if (PUBLIC_MARKET.id !== "kern-ca") return <main id="main-content" className="quiz-page"><PageHero eyebrow="FREE HOME-SELLING TOOL" title="Which Selling Option Fits Me?" intro="Answer six questions about condition, ownership, timing, and priorities. Results are educational and your answers remain in this browser." /><div className="content-shell"><SellingOptionsQuiz inquiryEnabled={getMarketRuntimeConfig().features.inquiry} inquiryHref="/contact" /></div><section className="calculator-support content-shell"><div className="calculator-operator-disclosure"><p>Workside Software operates this homeowner information service. The quiz does not provide an offer, valuation, or professional advice.</p></div><nav className="calculator-related" aria-label="Related tools"><h2>Related tools</h2><ul className="related-links"><li><Link href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link></li><li><Link href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link></li></ul></nav></section></main>;
   const schema = { "@context": "https://schema.org", "@type": "WebApplication", name: "Which Selling Option Fits Me?", description, url: absoluteUrl(path), applicationCategory: "EducationalApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript for the interactive quiz", publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") } };
   return <main id="main-content" className="quiz-page">
     <JsonLd data={schema} />

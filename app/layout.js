@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
 import HomeownerChat from "@/components/HomeownerChat";
 import { PUBLIC_MARKET, SITE_DESCRIPTION, SITE_NAME, SITE_URL, isIndexingEnabled } from "@/lib/site";
+import { getMarketRuntimeConfig } from "@/lib/markets";
 import "./globals.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-display", weight: ["500", "600", "700"], display: "swap" });
@@ -36,7 +37,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <Header />
+        <Header inquiryEnabled={getMarketRuntimeConfig().features.inquiry} />
         {children}
         <Footer />
         {PUBLIC_MARKET.id === "kern-ca" && <HomeownerChat />}

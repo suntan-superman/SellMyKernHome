@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE_NAME } from "./lib/admin-shared";
-import { getDeploymentMarket } from "./lib/markets";
+import { getDeploymentMarket, getMarketRuntimeConfig } from "./lib/markets";
 
 const publicAdminPaths = new Set(["/admin/login", "/api/admin/login"]);
 
@@ -14,7 +14,9 @@ export function proxy(request) {
   const pathname = request.nextUrl.pathname;
   if (getDeploymentMarket().id !== "kern-ca") {
     const publicPaths = new Set(["/", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
-    if (pathname === "/api/leads") return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
+    const inquiryEnabled = getMarketRuntimeConfig().features.inquiry;
+    if (inquiryEnabled) ["/contact", "/privacy-policy", "/terms", "/thank-you", "/api/leads"].forEach((path) => publicPaths.add(path));
+    if (pathname === "/api/leads" && !inquiryEnabled) return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
     if (!publicPaths.has(pathname)) return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
     const response = NextResponse.next();
     if (request.nextUrl.hostname.endsWith(".netlify.app")) response.headers.set("X-Robots-Tag", "noindex, nofollow");

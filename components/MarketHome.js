@@ -3,7 +3,7 @@ import JsonLd from "./JsonLd";
 import PageHero from "./PageHero";
 import { expansionContent } from "@/content/expansion-markets";
 
-export default function MarketHome({ market }) {
+export default function MarketHome({ market, inquiryEnabled = false }) {
   const content = expansionContent[market.id];
   const url = `https://${market.domain}`;
   const schema = { "@context": "https://schema.org", "@graph": [
@@ -13,6 +13,7 @@ export default function MarketHome({ market }) {
   return <main id="main-content">
     <JsonLd data={schema} />
     <PageHero eyebrow={`${market.city.toUpperCase()} & ${market.area.toUpperCase()}`} title={content.headline} intro={content.intro} />
+    {inquiryEnabled && <section className="section content-shell"><div className="section-heading"><div><p className="eyebrow">PRIVATE PROPERTY INQUIRY</p><h2>Tell us what you are considering</h2></div><p>Share the basics with authorized Workside administrators. There is no obligation to sell.</p></div><Link className="button" href="/contact" data-analytics-event="primary_cta_click" data-analytics-location="market_home">Tell Us About Your Property</Link></section>}
     <section id="local-information" className="section content-shell"><div className="section-heading"><div><p className="eyebrow">LOCAL INFORMATION</p><h2>Questions to consider before choosing a path</h2></div><p>Local information. Private exploration. No pressure.</p></div><div className="smkh-testimonial-grid">{content.sections.map((section) => <article className="smkh-testimonial" key={section.title}><h3>{section.title}</h3><p>{section.body}</p></article>)}</div></section>
     <section id="free-tools" className="section content-shell"><div className="section-heading"><div><p className="eyebrow">FREE TOOLS</p><h2>Compare your own numbers</h2></div><p>These tools run in your browser and do not require contact information.</p></div><div className="section-actions"><Link className="button button-secondary" href="/tools/home-sale-net-proceeds-calculator">Net Proceeds Calculator</Link><Link className="button button-secondary" href="/tools/home-carrying-cost-calculator">Carrying Costs Calculator</Link><Link className="button button-secondary" href="/tools/which-selling-option-fits-me">Selling Options Quiz</Link></div></section>
     <section id="independent-resources" className="section content-shell"><div className="section-heading"><div><p className="eyebrow">INDEPENDENT RESOURCES</p><h2>Check records and explore assistance</h2></div></div><ul className="related-links">{content.resources.map((resource) => <li key={resource.url}><a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.label}</a></li>)}</ul><p>These links are provided for general information. Workside Software does not purchase homes, represent sellers or buyers, negotiate transactions, or guarantee an outcome.</p></section>

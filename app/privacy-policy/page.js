@@ -2,10 +2,13 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PhoneLink from "@/components/PhoneLink";
 import { BUSINESS_PHONE_DISPLAY, OPERATOR_NAME, buildPageMetadata } from "@/lib/site";
+import { PUBLIC_MARKET } from "@/lib/site";
+import { MarketPrivacy } from "@/components/MarketLegal";
 
-export const metadata = buildPageMetadata({ title: "Privacy Policy", description: "How information submitted through Sell My Kern Home is collected, used, protected, and shared.", path: "/privacy-policy", indexable: false });
+export const metadata = buildPageMetadata({ title: "Privacy Policy", description: PUBLIC_MARKET.id === "kern-ca" ? "How information submitted through Sell My Kern Home is collected, used, protected, and shared." : `How Workside Software handles information submitted through ${PUBLIC_MARKET.brand}.`, path: "/privacy-policy", indexable: false });
 
 export default function PrivacyPage() {
+  if (PUBLIC_MARKET.id !== "kern-ca") return <MarketPrivacy market={PUBLIC_MARKET} />;
   return <main id="main-content">
     <PageHero eyebrow="PRIVACY" title="Privacy Policy" intro="Last updated November 10, 2026. This policy describes the information handled through the SellMyKernHome.com website and telephone inquiry experiences." breadcrumbs={[{ label: "Privacy Policy" }]} />
     <section className="prose-section"><div className="prose-narrow">

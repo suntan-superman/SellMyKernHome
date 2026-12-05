@@ -11,7 +11,7 @@ import PhoneLink from "@/components/PhoneLink";
 import ArticleCards from "@/components/ArticleCards";
 import TestimonialCard from "@/components/TestimonialCard";
 import MarketHome from "@/components/MarketHome";
-import { getDeploymentMarket } from "@/lib/markets";
+import { getDeploymentMarket, getMarketRuntimeConfig } from "@/lib/markets";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_E164, BUSINESS_PHONE_SERVICE_LABEL, OPERATOR_DISCLOSURE, OPERATOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublicSiteContent } from "@/lib/site-content";
 
@@ -25,7 +25,7 @@ const faqs = [
 
 export default async function HomePage() {
   const market = getDeploymentMarket();
-  if (market.id !== "kern-ca") return <MarketHome market={market} />;
+  if (market.id !== "kern-ca") return <MarketHome market={market} inquiryEnabled={getMarketRuntimeConfig().features.inquiry} />;
   const form = getSellerFormConfiguration();
   const { homepageImage, testimonials } = await getPublicSiteContent();
   const websiteSchema = { "@context": "https://schema.org", "@graph": [
