@@ -1,4 +1,5 @@
 import { assertMarketReady } from "../lib/markets.js";
+import { isNotificationConfigReady } from "../lib/notification-config.js";
 
 const expected = {
   projectRef: "jsrvdryddojhkmjzotef",
@@ -47,7 +48,7 @@ if (deploymentMarket.id !== "kern-ca") {
   if (process.env.SMKH_NOTIFICATIONS_ENABLED === "true") {
     if (process.env.SMKH_LEAD_INTAKE_ENABLED !== "true") fail("notifications require active intake.");
     if (process.env.LEAD_NOTIFICATION_EMAIL?.toLowerCase() !== expected.ownerEmail) fail("notifications must go to the Workside owner only.");
-    if (!process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim()) fail("notification delivery is incomplete.");
+    if (!isNotificationConfigReady(process.env)) fail("notification delivery is incomplete or sender identity is not approved.");
   }
   if ((process.env.SMKH_PARTNER_DELIVERY_ENABLED || "false") !== "false") fail("external partner delivery must remain disabled.");
   console.log(`Production configuration verified for ${deploymentMarket.id}; indexing=${process.env.NEXT_PUBLIC_ROBOTS_INDEX}, intake=${process.env.SMKH_LEAD_INTAKE_ENABLED === "true"}, notifications=${process.env.SMKH_NOTIFICATIONS_ENABLED}.`);
@@ -80,7 +81,7 @@ if (!secretKey.startsWith("sb_secret_")) fail("the server-only Supabase secret k
 if (siteUrl !== expected.siteUrl) fail("NEXT_PUBLIC_SITE_URL is not the production domain.");
 if (adminBaseUrl !== expected.siteUrl) fail("SMKH_ADMIN_BASE_URL is not the production domain.");
 if (!["true", "false"].includes(process.env.SMKH_NOTIFICATIONS_ENABLED)) fail("notification delivery must be explicitly configured.");
-if (process.env.SMKH_NOTIFICATIONS_ENABLED === "true" && (!process.env.RESEND_API_KEY?.trim() || !process.env.EMAIL_FROM?.trim())) fail("notification delivery is incomplete.");
+if (process.env.SMKH_NOTIFICATIONS_ENABLED === "true" && !isNotificationConfigReady(process.env)) fail("notification delivery is incomplete or sender identity is not approved.");
 if ((process.env.SMKH_PARTNER_DELIVERY_ENABLED || "false") !== "false") fail("external partner delivery must remain disabled.");
 if ((process.env.SMKH_APPROVED_SHARING_RECIPIENTS || "[]").trim() !== "[]") fail("approved sharing recipients must remain empty for this release.");
 if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("search indexing must be enabled for this approved release.");

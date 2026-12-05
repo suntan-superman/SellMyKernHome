@@ -454,7 +454,7 @@ test("Netlify production builds fail closed on PI identity and launch gates", ()
   assert.match(verification, /sroy@worksidesoftware\.com/);
   assert.match(verification, /Workside Software/);
   assert.match(verification, /SMKH_NOTIFICATIONS_ENABLED/);
-  assert.match(verification, /RESEND_API_KEY/);
+  assert.match(verification, /isNotificationConfigReady/);
   assert.match(verification, /NEXT_PUBLIC_ROBOTS_INDEX[^\n]+"true"/);
   assert.match(verification, /NEXT_PUBLIC_GA_MEASUREMENT_ID/);
   assert.match(verification, /\^G-\[A-Z0-9\]\+\$/);
