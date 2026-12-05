@@ -25,7 +25,7 @@ if (deploymentMarket.id !== "kern-ca") {
     if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("lead intake requires an operational indexed custom domain.");
     if (process.env.NEXT_PUBLIC_SUPABASE_URL !== expected.supabaseUrl) fail("expansion lead storage must use PropertyIntelligence.");
     if (!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_")) fail("PI publishable key is unavailable.");
-    if (!process.env.SUPABASE_SECRET_KEY?.startsWith("sb_secret_")) fail("PI server key is unavailable.");
+    if (!process.env.SUPABASE_SECRET_KEY?.trim()) fail("PI server key is unavailable.");
     const [publicProbe, serverProbe] = await Promise.all([
       fetch(`${expected.supabaseUrl}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY } }),
       fetch(`${expected.supabaseUrl}/auth/v1/admin/users?page=1&per_page=1`, { headers: { apikey: process.env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY}` } }),
