@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { MARKETS, getDeploymentMarket, getMarketRuntimeConfig, assertMarketReady } from "../lib/markets.js";
+import { expansionContent } from "../content/expansion-markets.js";
+import { PGlite } from "@electric-sql/pglite";
+
+const root = path.resolve(import.meta.dirname, "..");
 
 test("deployment market is selected by trusted configuration and Kern stays the default", () => {
   assert.equal(getDeploymentMarket({}).id, "kern-ca");
@@ -28,4 +34,38 @@ test("new markets have no inherited analytics, chat endpoint, or lead sharing", 
   assert.equal(config.merxus.apiUrl, null);
   assert.equal(config.contactRouting.externalSharingEnabled, false);
   assert.equal(config.features.inquiry, false);
+});
+
+test("each expansion market has distinct local educational content and official resources", () => {
+  for (const id of ["polk-fl", "hidalgo-tx", "baton-rouge-la"]) {
+    const market = MARKETS[id];
+    const content = expansionContent[id];
+    assert.ok(content.intro.includes(market.area));
+    assert.ok(content.sections.length >= 4);
+    assert.ok(content.resources.every((resource) => resource.url.startsWith("https://")));
+    assert.ok(!content.intro.includes("Bakersfield"));
+  }
+});
+
+test("the prepared migration preserves historical leads as Kern and accepts only known markets", () => {
+  const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261204_smkh_market_attribution.sql"), "utf8");
+  assert.match(sql, /add column market_id .*not null default 'kern-ca'/i);
+  for (const id of Object.keys(MARKETS)) assert.ok(sql.includes(`'${id}'`));
+  const leads = fs.readFileSync(path.join(root, "lib/leads.js"), "utf8");
+  assert.match(leads, /source_site: market\.domain/);
+  assert.match(leads, /assertMarketReady\(\)/);
+});
+
+test("market attribution migration backfills existing records in isolated PostgreSQL", async () => {
+  const db = new PGlite();
+  try {
+    await db.exec("create schema if not exists public; create table public.smkh_leads (id integer primary key, created_at timestamptz not null default now()); insert into public.smkh_leads (id) values (1);");
+    await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261204_smkh_market_attribution.sql"), "utf8"));
+    const existing = await db.query("select market_id from public.smkh_leads where id = 1");
+    assert.equal(existing.rows[0].market_id, "kern-ca");
+    await db.exec("insert into public.smkh_leads (id, market_id) values (2, 'polk-fl')");
+    await assert.rejects(db.exec("insert into public.smkh_leads (id, market_id) values (3, 'other')"));
+  } finally {
+    await db.close();
+  }
 });
