@@ -16,6 +16,9 @@ export function proxy(request) {
     const publicPaths = new Set(["/", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
     if (pathname === "/api/leads") return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
     if (!publicPaths.has(pathname)) return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
+    const response = NextResponse.next();
+    if (request.nextUrl.hostname.endsWith(".netlify.app")) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
   }
   const adminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const adminApi = pathname.startsWith("/api/admin/");

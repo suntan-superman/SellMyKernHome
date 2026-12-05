@@ -20,10 +20,10 @@ if (!isNetlifyProduction) {
 const deploymentMarket = assertMarketReady();
 if (deploymentMarket.id !== "kern-ca") {
   if (process.env.NEXT_PUBLIC_SITE_URL !== `https://${deploymentMarket.domain}`) fail("the expansion site URL does not match its market domain.");
-  if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "false") fail("expansion indexing must remain disabled until the production domain is verified.");
+  if (!["true", "false"].includes(process.env.NEXT_PUBLIC_ROBOTS_INDEX)) fail("expansion indexing must be explicitly configured.");
   if (process.env.SMKH_NOTIFICATIONS_ENABLED !== "false") fail("expansion notifications must remain disabled.");
   if ((process.env.SMKH_PARTNER_DELIVERY_ENABLED || "false") !== "false") fail("external partner delivery must remain disabled.");
-  console.log(`Production configuration verified for ${deploymentMarket.id} with intake, chat, notifications, and indexing disabled.`);
+  console.log(`Production configuration verified for ${deploymentMarket.id} with intake, chat, and notifications disabled; indexing is ${process.env.NEXT_PUBLIC_ROBOTS_INDEX}.`);
   process.exit(0);
 }
 
