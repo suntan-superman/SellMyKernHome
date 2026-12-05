@@ -39,6 +39,12 @@ test("new markets have no inherited analytics, chat endpoint, or lead sharing", 
 });
 
 test("each site accepts only its own approved GA4 measurement ID", () => {
+  assert.deepEqual(Object.fromEntries(Object.values(MARKETS).map((market) => [market.id, market.ga4MeasurementId])), {
+    "kern-ca": "G-PT1H90M4EP",
+    "polk-fl": "G-RFW2SL63NS",
+    "hidalgo-tx": "G-KKQ2F2K7YX",
+    "baton-rouge-la": "G-CV04DQBHGG",
+  });
   for (const market of Object.values(MARKETS)) {
     const environment = { WORKSIDE_MARKET_ID: market.id, NEXT_PUBLIC_WORKSIDE_MARKET_ID: market.id, NEXT_PUBLIC_SITE_URL: `https://${market.domain}`, NEXT_PUBLIC_GA_MEASUREMENT_ID: market.ga4MeasurementId };
     assert.equal(getMarketRuntimeConfig(environment).ga4MeasurementId, market.ga4MeasurementId);
