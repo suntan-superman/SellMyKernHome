@@ -5,15 +5,20 @@ const port = Number(process.env.MOCK_SUPABASE_PORT || 54321);
 const state = { leads: [], notifications: [], rateCalls: 0, events: [], buckets: new Map() };
 const adminUser = { id: "11111111-1111-4111-8111-111111111111", email: "admin@example.test" };
 const adminLead = {
-  id: "33333333-3333-4333-8333-333333333333", reference: "SMKH-LOCAL-DEMO", source: "seller_web",
+  id: "33333333-3333-4333-8333-333333333333", reference: "SMKH-LOCAL-DEMO", source: "seller_web", market_id: "kern-ca",
   source_site: "sellmykernhome.com", created_at: "2026-11-01T16:00:00.000Z", updated_at: "2026-11-01T16:00:00.000Z",
   first_name: "Synthetic", last_name: "Seller", phone: "(661) 555-0100", email: "seller@example.test",
   preferred_contact: "email", message: "Synthetic local admin test only.", property_address: "100 Test Way",
   property_city: "Bakersfield", property_zip: "93301", property_type: "Single-family home",
   property_condition: "Needs some repairs", occupancy: "Owner occupied", desired_timing: "Within 30 days",
   attribution: { utm_source: "local-e2e" }, consent: { privacy_acknowledged: true }, status: "new",
-  internal_notes: "", follow_up_at: null, last_contacted_at: null, archived_at: null, legacy_status: null,
+  internal_notes: "", follow_up_at: null, last_contacted_at: null, archived_at: null,
 };
+const expansionLeads = [
+  { id: "44444444-4444-4444-8444-444444444444", first_name: "Polk", last_name: "Example", market_id: "polk-fl", source_site: "sellmypolkcountyhome.com", property_city: "Lakeland" },
+  { id: "55555555-5555-4555-8555-555555555555", first_name: "Hidalgo", last_name: "Example", market_id: "hidalgo-tx", source_site: "sellmyhidalgohome.com", property_city: "McAllen", phone: null, property_type: null, message: null, internal_notes: null },
+  { id: "66666666-6666-4666-8666-666666666666", first_name: "Baton Rouge", last_name: "Example", market_id: "baton-rouge-la", source_site: "sellmybatonrougehome.com", property_city: "Baton Rouge" },
+].map((lead) => ({ ...adminLead, ...lead, reference: `SMKH-LOCAL-${lead.market_id}` }));
 const adminEvents = [{ id: 1, lead_id: adminLead.id, action: "INSERT", actor_id: null, actor_kind: "system", before_state: null, after_state: { status: "new" }, created_at: adminLead.created_at }];
 
 function reset() {
@@ -76,9 +81,17 @@ const server = http.createServer(async (request, response) => {
     return postgrest(response, request, [{ user_id: adminUser.id, display_name: "Synthetic Owner", role: "owner", active: true }]);
   }
   if (request.method === "GET" && url.pathname === "/rest/v1/smkh_leads") {
-    const records = [adminLead, ...state.leads];
+    const requestedColumns = (url.searchParams.get("select") || "").split(",").filter(Boolean);
+    const unknownColumn = requestedColumns.find((column) => !Object.hasOwn(adminLead, column));
+    if (unknownColumn) return json(response, 400, { code: "42703", message: `column smkh_leads.${unknownColumn} does not exist` });
+    let records = [adminLead, ...expansionLeads, ...state.leads];
     const idFilter = url.searchParams.get("id");
-    return postgrest(response, request, idFilter?.startsWith("eq.") ? records.filter((lead) => lead.id === idFilter.slice(3)) : records);
+    if (idFilter?.startsWith("eq.")) records = records.filter((lead) => lead.id === idFilter.slice(3));
+    for (const field of ["market_id", "status"]) {
+      const filter = url.searchParams.get(field);
+      if (filter?.startsWith("eq.")) records = records.filter((lead) => lead[field] === filter.slice(3));
+    }
+    return postgrest(response, request, records);
   }
   if (request.method === "GET" && url.pathname === "/rest/v1/smkh_lead_events") {
     const leadId = url.searchParams.get("lead_id")?.replace(/^eq\./, "");

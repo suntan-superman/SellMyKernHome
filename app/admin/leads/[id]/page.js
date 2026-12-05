@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, Bell, Clock3, History, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Bell, Clock3, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import AdminLeadForm from "@/components/AdminLeadForm";
 import { getAdminLead } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/admin-session";
 import { statusLabel } from "@/lib/admin-shared";
+import { MARKETS } from "@/lib/markets";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Lead Detail", robots: { index: false, follow: false, noarchive: true } };
@@ -24,8 +25,7 @@ export default async function AdminLeadPage({ params }) {
   const canEdit = ["owner", "admin", "operator"].includes(context.role);
   return <main id="main-content" className="admin-shell">
     <div className="admin-back-row"><Link className="text-link" href="/admin"><ArrowLeft size={17} /> All leads</Link><form method="post" action="/api/admin/logout"><button className="text-button" type="submit">Sign out</button></form></div>
-    <section className="admin-detail-heading"><div><p className="eyebrow">{lead.reference}</p><h1>{lead.first_name} {lead.last_name}</h1><p>{lead.property_address}, {lead.property_city}, {lead.property_zip}</p></div><span className={`status-pill status-${lead.status}`}>{statusLabel(lead.status)}</span></section>
-    {lead.legacy_status ? <div className="admin-history-notice"><History size={18} /><span>Preserved historical SMKH record. Original workflow status: <strong>{lead.legacy_status}</strong>.</span></div> : null}
+    <section className="admin-detail-heading"><div><p className="eyebrow">{MARKETS[lead.market_id]?.brand || "Unknown market"} · {lead.reference}</p><h1>{lead.first_name} {lead.last_name}</h1><p>{lead.property_address}, {lead.property_city}, {lead.property_zip}</p></div><span className={`status-pill status-${lead.status}`}>{statusLabel(lead.status)}</span></section>
     <div className="admin-detail-grid">
       <section className="admin-panel admin-lead-information">
         <h2>Inquiry details</h2>
