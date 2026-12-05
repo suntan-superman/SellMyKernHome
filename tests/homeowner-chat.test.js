@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isChatExcludedPath, safeChatResource, CHAT_STARTER_QUESTIONS, CHAT_MAX_MESSAGE_LENGTH } from "../lib/homeowner-chat.js";
+import { isChatExcludedPath, safeChatResource, chatInitialGreeting, CHAT_STARTER_QUESTIONS, CHAT_MAX_MESSAGE_LENGTH } from "../lib/homeowner-chat.js";
+import { MARKETS } from "../lib/markets.js";
 import { track } from "../lib/analytics.js";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -16,7 +17,12 @@ test("homeowner assistant uses the approved anonymous greeting, starter question
   assert.equal(CHAT_MAX_MESSAGE_LENGTH, 500);
   assert.equal(CHAT_STARTER_QUESTIONS.length, 5);
   for (const question of CHAT_STARTER_QUESTIONS) assert.match(source, new RegExp(question.replace(/[?]/g, "\\?")));
-  assert.match(config, /You don't need to provide your name, address, email, or phone number/);
+  for (const market of Object.values(MARKETS)) {
+    const greeting = chatInitialGreeting(market);
+    assert.match(greeting, /You don't need to provide your name, address, email, or phone number/);
+    assert.ok(greeting.includes(market.brand));
+    assert.ok(greeting.includes(market.area));
+  }
   assert.match(component, /processed by AI to generate responses/);
   assert.match(component, /Privacy Policy/);
 });
@@ -36,6 +42,10 @@ test("chat resource links are restricted to the canonical SMKH origin", () => {
     id: "costs", label: "Costs", url: "https://sellmykernhome.com/tools/home-sale-net-proceeds-calculator",
   });
   assert.equal(safeChatResource({ id: "bad", label: "Bad", url: "https://example.com/collect" }), null);
+  for (const market of Object.values(MARKETS)) {
+    assert.equal(safeChatResource({ url: `https://${market.domain}/contact` }, market.domain)?.url, `https://${market.domain}/contact`);
+    assert.equal(safeChatResource({ url: "https://sellmykernhome.com/contact" }, market.domain)?.url ?? null, market.id === "kern-ca" ? "https://sellmykernhome.com/contact" : null);
+  }
   assert.equal(safeChatResource({ url: "javascript:alert(1)" }), null);
 });
 

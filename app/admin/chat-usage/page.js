@@ -8,13 +8,23 @@ export const metadata = { title: "AI Chat Usage | Sell My Kern Home Admin", robo
 
 const integer = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 4, maximumFractionDigits: 4 });
+const markets = [
+  ["all", "All real estate markets"],
+  ["kern-ca", "Kern County"],
+  ["polk-fl", "Polk County"],
+  ["hidalgo-tx", "Hidalgo County"],
+  ["baton-rouge-la", "Baton Rouge"],
+];
 
-export default async function ChatUsagePage() {
+export default async function ChatUsagePage({ searchParams }) {
   const context = await requireAdmin(["owner", "admin"]);
-  const report = await getSmkhChatUsage(28);
+  const requested = (await searchParams)?.marketId;
+  const marketId = markets.some(([id]) => id === requested) ? requested : "all";
+  const report = await getSmkhChatUsage(28, marketId);
   return <main id="main-content" className="admin-shell">
     <div className="admin-back-row"><Link className="text-link" href="/admin"><ArrowLeft size={17}/> Admin overview</Link><span><ShieldCheck size={16}/> {context.displayName} · {context.role}</span></div>
     <section className="admin-header"><div><p className="eyebrow">PRIVATE OPERATIONAL REPORT</p><h1>AI homeowner chat usage</h1><p>Aggregate topics and model costs only. Raw questions and conversations are not stored in this report.</p></div></section>
+    <nav aria-label="Chat usage market" className="admin-chat-market-filter">{markets.map(([id, label]) => <Link key={id} href={`/admin/chat-usage?marketId=${id}`} aria-current={id === marketId ? "page" : undefined}>{label}</Link>)}</nav>
     {!report.available ? <section className="admin-panel"><p className="admin-empty">{report.message}</p></section> : <>
       <section className="admin-chat-metrics" aria-label="Last 28 days chat metrics">
         <article><span>Conversations</span><strong>{integer.format(report.conversationsStarted)}</strong></article>

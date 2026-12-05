@@ -40,7 +40,7 @@ export default function RootLayout({ children }) {
         <Header inquiryEnabled={getMarketRuntimeConfig().features.inquiry} />
         {children}
         <Footer />
-        {PUBLIC_MARKET.id === "kern-ca" && <HomeownerChat />}
+        {(PUBLIC_MARKET.id === "kern-ca" || process.env.SMKH_CHAT_ENABLED === "true") && <HomeownerChat />}
         <Analytics measurementId={gaId} />
       </body>
     </html>

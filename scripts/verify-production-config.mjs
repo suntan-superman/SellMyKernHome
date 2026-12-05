@@ -23,6 +23,10 @@ if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() !== deploymentMarket.ga4Me
 }
 if (deploymentMarket.id !== "kern-ca") {
   if (process.env.NEXT_PUBLIC_SITE_URL !== `https://${deploymentMarket.domain}`) fail("the expansion site URL does not match its market domain.");
+  if (process.env.SMKH_CHAT_ENABLED === "true") {
+    if (!process.env.MERXUS_SMKH_CHAT_API_URL?.startsWith("https://")) fail("chat requires an HTTPS Merxus API URL.");
+    if ((process.env.MERXUS_SMKH_CHAT_TOKEN || "").length < 32) fail("chat requires the server-only Merxus token.");
+  }
   if (!["true", "false"].includes(process.env.NEXT_PUBLIC_ROBOTS_INDEX)) fail("expansion indexing must be explicitly configured.");
   if (process.env.SMKH_LEAD_INTAKE_ENABLED === "true") {
     if (process.env.NEXT_PUBLIC_ROBOTS_INDEX !== "true") fail("lead intake requires an operational indexed custom domain.");

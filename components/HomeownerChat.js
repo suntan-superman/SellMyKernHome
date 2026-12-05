@@ -6,19 +6,20 @@ import { usePathname } from "next/navigation";
 import { Bot, MessageCircle, RotateCcw, Send, X } from "lucide-react";
 import { track } from "@/lib/analytics";
 import {
-  CHAT_INITIAL_GREETING,
+  chatInitialGreeting,
   CHAT_MAX_HISTORY_MESSAGES,
   CHAT_MAX_MESSAGE_LENGTH,
   CHAT_STARTER_QUESTIONS,
   isChatExcludedPath,
   safeChatResource,
 } from "@/lib/homeowner-chat";
+import { PUBLIC_MARKET } from "@/lib/site";
 
 function newSessionId() {
   return globalThis.crypto?.randomUUID?.().replaceAll("-", "") || `session_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 }
 function greetingMessage() {
-  return { id: "initial-greeting", role: "assistant", content: CHAT_INITIAL_GREETING, resources: [] };
+  return { id: "initial-greeting", role: "assistant", content: chatInitialGreeting(PUBLIC_MARKET), resources: [] };
 }
 
 async function sendOperationalEvent(payload) {
@@ -120,7 +121,7 @@ export default function HomeownerChat() {
     setMessages((current) => [...current, userMessage]);
     setDraft("");
     setBusy(true);
-    setStatus("SellMyKernHome Assistant is preparing a response.");
+    setStatus(`${PUBLIC_MARKET.brand} Assistant is preparing a response.`);
     track("smkh_chat_question", { source });
     try {
       const response = await fetch("/api/homeowner-chat", {
@@ -129,7 +130,7 @@ export default function HomeownerChat() {
         body: JSON.stringify({ action: "question", sessionId: sessionId.current, message: content, history }),
       });
       const result = await response.json().catch(() => ({}));
-      const resources = Array.isArray(result.resources) ? result.resources.map(safeChatResource).filter(Boolean) : [];
+      const resources = Array.isArray(result.resources) ? result.resources.map((resource) => safeChatResource(resource, PUBLIC_MARKET.domain)).filter(Boolean) : [];
       if (!response.ok || !result.ok) {
         setMessages((current) => [...current, { id: `error-${Date.now()}`, role: "assistant", content: result.message || "The AI assistant is temporarily unavailable. Please try again later.", resources, error: true }]);
       } else {
@@ -162,10 +163,10 @@ export default function HomeownerChat() {
 
   if (excluded) return null;
 
-  return <aside className="smkh-chat" style={{ "--smkh-chat-bottom": `${bottomOffset}px` }} aria-label="SellMyKernHome AI homeowner assistant">
+  return <aside className="smkh-chat" style={{ "--smkh-chat-bottom": `${bottomOffset}px` }} aria-label={`${PUBLIC_MARKET.brand} AI homeowner assistant`}>
     {open ? <section className="smkh-chat-panel" role="dialog" aria-modal="false" aria-labelledby="smkh-chat-title" aria-describedby="smkh-chat-privacy">
       <header className="smkh-chat-header">
-        <div><span className="smkh-chat-icon" aria-hidden="true"><Bot size={20} /></span><div><h2 id="smkh-chat-title">SellMyKernHome Assistant</h2><p>AI-powered homeowner information</p></div></div>
+        <div><span className="smkh-chat-icon" aria-hidden="true"><Bot size={20} /></span><div><h2 id="smkh-chat-title">{PUBLIC_MARKET.brand} Assistant</h2><p>AI-powered homeowner information</p></div></div>
         <div className="smkh-chat-header-actions"><button type="button" onClick={clearConversation} disabled={busy} aria-label="Clear conversation" title="Clear conversation"><RotateCcw size={18} /></button><button type="button" onClick={closeChat} aria-label="Close homeowner assistant"><X size={20} /></button></div>
       </header>
       <div className="smkh-chat-transcript" ref={transcriptRef} aria-live="polite" aria-busy={busy}>
@@ -187,7 +188,7 @@ export default function HomeownerChat() {
         <div><span>{draft.length}/{CHAT_MAX_MESSAGE_LENGTH}</span><button type="submit" disabled={busy || !draft.trim()} aria-label="Send question"><Send size={18} /></button></div>
       </form>
       <p className="sr-only" role="status">{status}</p>
-    </section> : <button ref={launcherRef} className="smkh-chat-launcher" type="button" onClick={openChat} aria-haspopup="dialog" aria-expanded="false" aria-label="Open SellMyKernHome AI homeowner assistant"><MessageCircle size={22} /><span>Ask a homeowner question</span></button>}
+    </section> : <button ref={launcherRef} className="smkh-chat-launcher" type="button" onClick={openChat} aria-haspopup="dialog" aria-expanded="false" aria-label={`Open ${PUBLIC_MARKET.brand} AI homeowner assistant`}><MessageCircle size={22} /><span>Ask a homeowner question</span></button>}
   </aside>;
 }
 
