@@ -51,6 +51,8 @@ test("chat resource links are restricted to the canonical SMKH origin", () => {
 
 test("server proxy keeps Merxus credentials private and hashes the client address", () => {
   const route = read("app/api/homeowner-chat/route.js");
+  const proxy = read("proxy.js");
+  assert.match(proxy, /features\.chat\) publicPaths\.add\("\/api\/homeowner-chat"\)/);
   assert.match(route, /process\.env\.MERXUS_SMKH_CHAT_TOKEN/);
   assert.doesNotMatch(route, /NEXT_PUBLIC_MERXUS|NEXT_PUBLIC_.*CHAT_TOKEN/);
   assert.match(route, /createHmac\("sha256", config\.token\)/);

@@ -15,6 +15,7 @@ export function proxy(request) {
   if (getDeploymentMarket().id !== "kern-ca") {
     const publicPaths = new Set(["/", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
     const inquiryEnabled = getMarketRuntimeConfig().features.inquiry;
+    if (getMarketRuntimeConfig().features.chat) publicPaths.add("/api/homeowner-chat");
     if (inquiryEnabled) ["/contact", "/privacy-policy", "/terms", "/thank-you", "/api/leads"].forEach((path) => publicPaths.add(path));
     if (pathname === "/api/leads" && !inquiryEnabled) return NextResponse.json({ message: "Online inquiries are not available in this market yet." }, { status: 503 });
     if (!publicPaths.has(pathname)) return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } });
