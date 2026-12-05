@@ -1,3 +1,5 @@
+import { assertMarketReady } from "../lib/markets.js";
+
 const expected = {
   projectRef: "jsrvdryddojhkmjzotef",
   supabaseUrl: "https://jsrvdryddojhkmjzotef.supabase.co",
@@ -13,6 +15,9 @@ if (!isNetlifyProduction) {
   console.log("Production configuration verification skipped outside a Netlify production build.");
   process.exit(0);
 }
+
+// Expansion deployments fail before any Kern-specific production checks run.
+assertMarketReady();
 
 function fail(message) {
   throw new Error(`Production configuration verification failed: ${message}`);
