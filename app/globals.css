@@ -305,23 +305,20 @@ summary:focus-visible {
   letter-spacing: 0.18em;
 }
 .hero {
-  position: relative;
-  min-height: 0;
   background: var(--sage);
+  padding: clamp(36px, 5vw, 72px) 0 72px;
+}
+.hero-grid {
   display: grid;
-  grid-template-columns: 48% 52%;
-  grid-template-rows: minmax(640px, auto) auto;
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
 }
 .hero-copy {
-  align-self: center;
-  padding: 80px max(40px, calc((100vw - 1180px) / 2)) 150px
-    max(40px, calc((100vw - 1180px) / 2));
-  padding-right: 6vw;
+  min-width: 0;
 }
 .hero-copy h1 {
-  max-width: 730px;
-  font-size: clamp(4rem, 6.2vw, 5.75rem);
+  font-size: clamp(3rem, 5.2vw, 5rem);
 }
 .hero-subhead {
   max-width: 650px;
@@ -368,40 +365,16 @@ summary:focus-visible {
 }
 .hero-visual {
   position: relative;
-  min-height: 640px;
-}
-.hero-visual:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(223, 235, 228, 0.28), transparent 35%),
-    linear-gradient(0deg, rgba(13, 73, 57, 0.25), transparent 40%);
+  min-height: clamp(300px, 37vw, 470px);
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 .hero-visual img {
   object-fit: cover;
 }
-.image-caption {
-  position: absolute;
-  right: 28px;
-  bottom: 132px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  padding: 8px 13px;
-  color: var(--ink);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
 .hero-form-wrap {
-  position: relative;
-  grid-column: 1 / -1;
-  z-index: 4;
-  width: min(760px, calc(100% - 80px));
-  margin: -105px auto 72px;
+  width: min(760px, var(--shell));
+  margin: clamp(36px, 5vw, 64px) auto 0;
 }
 .property-form {
   scroll-margin-top: 100px;
@@ -1529,12 +1502,6 @@ summary:focus-visible {
   .header-actions {
     gap: 14px;
   }
-  .hero-copy {
-    padding-right: 4vw;
-  }
-  .hero h1 {
-    font-size: 4rem;
-  }
 }
 @media (max-width: 800px) {
   :root {
@@ -1606,31 +1573,17 @@ summary:focus-visible {
   .site-header .nav-cta {
     display: inline-flex;
   }
-  .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-  .hero-copy {
-    padding: 65px 20px 45px;
+  .hero-grid {
+    grid-template-columns: 1fr;
   }
   .hero h1 {
-    font-size: clamp(3.2rem, 13vw, 5rem);
+    font-size: clamp(3rem, 8vw, 4rem);
   }
   .hero-visual {
-    min-height: 380px;
-  }
-  .image-caption {
-    bottom: 66px;
+    min-height: 340px;
   }
   .hero-form-wrap {
-    position: relative;
-    grid-column: auto;
-    left: auto;
-    bottom: auto;
-    width: calc(100% - 28px);
-    margin: -45px auto 0;
-    transform: none;
+    margin-top: 36px;
   }
   .reassurance {
     min-height: 0;
@@ -1741,7 +1694,7 @@ summary:focus-visible {
     display: grid;
   }
   .hero-visual {
-    min-height: 315px;
+    min-height: 250px;
   }
   .situation-grid {
     grid-template-columns: 1fr;
