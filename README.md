@@ -32,3 +32,8 @@ All Supabase writes occur server-side. Browser-safe variables use the `NEXT_PUBL
 
 Deploy only after the PI migration, postflight, and Netlify environment cutover receive explicit owner approval. Keep `NEXT_PUBLIC_ROBOTS_INDEX=false` and `SMKH_NOTIFICATIONS_ENABLED=false`; do not change DNS, enable indexing/analytics, or publish legal drafts until their separate approval gates are complete.
 
+## To Commit 
+cd C:\Users\sjroy\Source\SellMyKernHome
+git add -- app/page.js app/globals.css
+git commit -m "Match Kern homepage image layout to other markets"
+git push origin main

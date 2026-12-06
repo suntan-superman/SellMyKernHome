@@ -1,13 +1,53 @@
+# Dependencies, generated output, and local tooling
 .next/
 node_modules/
-.env
-.env.local
-.env.*.local
 out/
 coverage/
 test-results/
 playwright-report/
 .netlify/
+.cache/
+.turbo/
+.vscode/
+.idea/
 *.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials. The documented template is safe to track.
+.env*
+*.env
+*.env.*
+*.secret
+*.secrets
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*service-account*.json
+*credential*.json
+*secret*.json
+*token*.json
+
+# Local exports, backups, and design source images not used by the site.
 backups/
+exports/
+tmp/
+temp/
+*.bak
+*.backup
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.tsv
+*.xls
+*.xlsx
+app/images/
 
