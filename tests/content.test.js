@@ -50,7 +50,7 @@ test("published market articles enter the sitemap while the three older drafts r
   const homepage = read("app/page.js");
   const header = read("components/Header.js");
   const route = read("app/insights/[slug]/page.js");
-  assert.equal((articles.match(/approvedForIndexing: true/g) || []).length, 1);
+  assert.equal((articles.match(/approvedForIndexing: true/g) || []).length, 2);
   assert.equal((articles.match(/approvedForIndexing: false/g) || []).length, 3);
   assert.match(articles, /slug: "sell-as-is-or-repair-bakersfield"[\s\S]*?approvedForIndexing: true/);
   assert.match(sitemap, /filter\(\(article\) => article\.approvedForIndexing/);
