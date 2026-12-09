@@ -80,6 +80,17 @@ test("approved as-is article includes the authorized comparison, guidance, and r
   assert.match(route, /SHORT_DISCLOSURE_TEXT/);
   assert.match(route, /metadata\.title = \{ absolute: article\.metaTitle \}/);
 });
+test("Bakersfield water-damage guide uses local sources, related resources, and lead-generation-only positioning", () => {
+  const articles = read("content/articles.js");
+  assert.match(articles, /slug: "sell-water-damaged-house-bakersfield"[\s\S]*?approvedForIndexing: true/);
+  assert.match(articles, /California Department of Insurance: Residential Property Claims Guide/);
+  assert.match(articles, /City of Bakersfield: Building Information Guides/);
+  assert.match(articles, /California Department of Real Estate: Disclosures in Real Property Transactions/);
+  assert.match(articles, /SellMyKernHome is a lead-generation website\. It does not buy homes, provide brokerage services, or represent homeowners\./);
+  assert.match(articles, /"\/tools\/home-sale-net-proceeds-calculator"/);
+  assert.match(articles, /"\/contact"/);
+  assert.doesNotMatch(articles, /<a href=/);
+});
 test("network guides are unique, market scoped, and match the public allowlist", () => {
   assert.equal(networkArticles.length, 12);
   assert.equal(new Set(networkArticles.map((article) => article.slug)).size, 12);
