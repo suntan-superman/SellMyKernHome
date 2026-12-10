@@ -14,7 +14,7 @@ function privateResponse(response) {
 export function proxy(request) {
   const pathname = request.nextUrl.pathname;
   if (getDeploymentMarket().id !== "kern-ca") {
-    const publicPaths = new Set(["/", "/insights", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me", ...(MARKET_ARTICLE_ROUTES[getDeploymentMarket().id] || [])]);
+    const publicPaths = new Set(["/", "/insights", "/llms.txt", "/robots.txt", "/sitemap.xml", "/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me", ...(MARKET_ARTICLE_ROUTES[getDeploymentMarket().id] || [])]);
     const inquiryEnabled = getMarketRuntimeConfig().features.inquiry;
     if (getMarketRuntimeConfig().features.chat) publicPaths.add("/api/homeowner-chat");
     if (inquiryEnabled) ["/contact", "/privacy-policy", "/terms", "/thank-you", "/api/leads"].forEach((path) => publicPaths.add(path));
