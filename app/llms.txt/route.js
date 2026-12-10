@@ -1,48 +1,99 @@
 import { MARKET_ARTICLE_ROUTES } from "@/content/article-routes";
+import { articles, isArticleForMarket } from "@/content/articles";
+import { sellerPages } from "@/content/seller-pages";
 import { getDeploymentMarket } from "@/lib/markets";
 
-const guideLabels = {
-  "/sell-house-as-is-bakersfield": "Selling a house as-is in Bakersfield",
-  "/insights/sell-water-damaged-house-bakersfield": "Selling a water-damaged house in Bakersfield",
-  "/insights/selling-house-old-roof-polk-county": "Selling a house with an old roof in Polk County",
-  "/insights/home-carrying-costs-polk-county": "Home carrying costs in Polk County",
-  "/insights/selling-inherited-house-polk-county": "Selling an inherited house in Polk County",
-  "/insights/selling-inherited-house-hidalgo-county": "Selling an inherited house in Hidalgo County",
-  "/insights/selling-house-multiple-owners-hidalgo-county": "Selling a house with multiple owners in Hidalgo County",
-  "/es/guias/vender-casa-condado-hidalgo": "Guía para vender una casa en el condado de Hidalgo",
-  "/insights/louisiana-succession-inherited-home": "Louisiana succession and inherited homes",
-  "/insights/selling-flood-damaged-house-baton-rouge": "Selling a flood-damaged house in Baton Rouge",
-  "/insights/selling-inherited-house-east-baton-rouge": "Selling an inherited house in East Baton Rouge Parish",
+const marketFocus = {
+  "kern-ca": "Bakersfield and Kern County resources cover selling as-is or making repairs, water damage, inherited homes, tenant-occupied homes, and the cost of keeping a vacant property.",
+  "polk-fl": "Polk County resources cover selling a home with an older roof, comparing the cost of keeping a property, and planning around inherited property.",
+  "hidalgo-tx": "Hidalgo County resources cover inherited property and homes with multiple owners. A Spanish-language guide offers an introduction to local selling considerations.",
+  "baton-rouge-la": "East Baton Rouge Parish resources cover flood-damaged homes, inherited property, and Louisiana succession considerations.",
 };
+
+function getLocalGuides(market) {
+  const allowedPaths = MARKET_ARTICLE_ROUTES[market.id] ?? [];
+  const guides = new Map();
+
+  if (market.id === "kern-ca") {
+    const asIs = sellerPages["sell-house-as-is-bakersfield"];
+    if (asIs?.approvedForIndexing) {
+      guides.set("/sell-house-as-is-bakersfield", asIs);
+    }
+  }
+
+  for (const article of articles) {
+    if (!article.approvedForIndexing || !isArticleForMarket(article, market.id)) continue;
+
+    const path = article.route || `/insights/${article.slug}`;
+    // Expansion sites also enforce an explicit public route list in the proxy.
+    const publiclyRouted = market.id === "kern-ca" ? !article.route : allowedPaths.includes(path);
+    if (!publiclyRouted) continue;
+
+    guides.set(path, article);
+  }
+
+  return guides;
+}
 
 export const dynamic = "force-static";
 
 export function GET() {
   const market = getDeploymentMarket();
   const origin = `https://${market.domain}`;
-  const link = (label, path) => `- [${label}](${origin}${path})`;
+  const link = (label, path, description) => `- [${label}](${origin}${path}): ${description}`;
   const isKern = market.id === "kern-ca";
-  const service = isKern ? "homeowner inquiry and educational website" : "homeowner information website";
-  const guides = isKern
-    ? ["/sell-house-as-is-bakersfield", "/insights/sell-water-damaged-house-bakersfield"]
-    : MARKET_ARTICLE_ROUTES[market.id] || [];
+  const service = isKern ? "homeowner education and inquiry website" : "homeowner education website";
+  const guides = getLocalGuides(market);
 
   const body = [
     `# ${market.brand}`,
     "",
-    `> ${market.brand} is a ${service} for ${market.area}, ${market.state}, operated by Workside Software.`,
+    `> ${market.brand} is a ${service} for ${market.area}, ${market.state}, operated by Workside Software. It provides local guides and calculators for homeowners comparing the costs and practical considerations of keeping or selling a property.`,
     "",
-    "Workside Software does not buy homes, act as a real estate brokerage, or represent buyers or sellers. Calculators provide educational estimates based on user assumptions.",
+    marketFocus[market.id],
     "",
-    "## Public resources",
+    "Workside Software does not purchase homes, act as a real estate brokerage, or represent buyers or sellers.",
     "",
-    link(market.brand, "/"),
-    link("Homeowner guides", "/insights"),
-    link("Home sale net proceeds calculator", "/tools/home-sale-net-proceeds-calculator"),
-    link("Home carrying cost calculator", "/tools/home-carrying-cost-calculator"),
-    ...guides.filter((path) => guideLabels[path]).map((path) => link(guideLabels[path], path)),
+    ...(isKern
+      ? [
+          "Sell My Kern Home also operates a lead generation service. Homeowners may submit an inquiry separately through the existing property form. An inquiry does not create an offer or require the homeowner to sell.",
+          "",
+        ]
+      : []),
+    "## Homeowner resources",
+    "",
+    link(market.brand, "/", "Overview of local homeowner information and resources."),
+    link("Homeowner guides", "/insights", "Published articles about property ownership, expenses, and selling decisions."),
+    ...(isKern
+      ? [link("Submit a homeowner inquiry", "/contact", "Use the existing inquiry form to share property details and contact preferences.")]
+      : []),
+    "",
+    "## Homeowner calculators",
+    "",
+    link(
+      "Home sale net proceeds calculator",
+      "/tools/home-sale-net-proceeds-calculator",
+      "Compare estimated proceeds from repairing and listing versus selling as-is. Enter hypothetical sale prices, a repair budget, selling expense rates, carrying costs, and any mortgage or lien payoff. The tool shows each scenario and the difference."
+    ),
+    link(
+      "Home carrying cost calculator",
+      "/tools/home-carrying-cost-calculator",
+      "Estimate monthly cash outflow and the total over a chosen holding period using your mortgage payment, taxes, insurance, utilities, maintenance, and other recurring costs. Mortgage principal can reduce the loan balance. Avoid entering taxes or insurance twice if they are already included in escrow."
+    ),
+    "",
+    "Calculations run in the browser using user-provided assumptions. Defaults are hypothetical examples. Results are educational estimates and do not establish a property valuation, purchase offer, or guaranteed financial outcome.",
+    "",
+    "## Local educational guides",
+    "",
+    ...Array.from(guides, ([path, guide]) => link(guide.title, path, guide.description)),
+    "",
+    "The guides provide general educational information. Consult a qualified professional for legal, tax, financial, or real estate advice about your circumstances.",
+    "",
+    `Website: ${origin}/`,
     "",
   ].join("\n");
 
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }
