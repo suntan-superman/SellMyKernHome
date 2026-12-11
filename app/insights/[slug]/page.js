@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
@@ -36,12 +37,14 @@ export default async function ArticlePage({ params }) {
     mainEntityOfPage: absoluteUrl(`/insights/${article.slug}`),
     author: { "@type": "Organization", name: "Workside Software" },
     publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+    ...(article.featuredImage ? { image: absoluteUrl(article.featuredImage) } : {}),
   };
   return <main id="main-content">
     <JsonLd data={schema} />
     <PageHero eyebrow="PROPERTY INSIGHTS" title={article.title} intro={article.description} breadcrumbs={[{ href: "/insights", label: "Insights" }, { label: article.title }]} />
     <article className="prose-section"><div className="prose-narrow">
       <p className="article-date">Published <time dateTime={article.published || article.updated}>{new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${article.published || article.updated}T00:00:00Z`))}</time></p>
+      {article.featuredImage ? <figure className="article-featured-image"><Image src={article.featuredImage} alt={article.featuredImageAlt || ""} width={1536} height={1024} sizes="(max-width: 800px) 100vw, 800px" priority /><figcaption>Illustrative home photo; property conditions and disclosure duties vary.</figcaption></figure> : null}
       <p className="article-disclaimer">General educational information only—not legal, tax, financial, appraisal, or real-estate advice.</p>
       {article.sections.map(([heading, paragraphs]) => <section key={heading}><h2>{heading}</h2>{paragraphs.length > 2 && paragraphs.every((line) => line.endsWith("?") || line.length < 130) ? <ul>{paragraphs.map((line) => <li key={line}>{line}</li>)}</ul> : paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
       {article.comparison ? <section><h2>{article.comparison.title}</h2><div className="comparison-table-wrap" role="region" aria-label={article.comparison.title} tabIndex="0"><table><thead><tr><th scope="col">Comparison item</th>{article.comparison.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{article.comparison.rows.map(([item, ...values]) => <tr key={item}><th scope="row">{item}</th>{values.map((value, index) => <td key={`${item}-${article.comparison.columns[index]}`}>{value}</td>)}</tr>)}</tbody></table></div><p className="comparison-note">{article.comparison.note}</p></section> : null}

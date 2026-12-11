@@ -946,6 +946,20 @@ summary:focus-visible {
 .prose-narrow li {
   margin-bottom: 8px;
 }
+.article-featured-image {
+  margin: 28px 0 36px;
+}
+.article-featured-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.article-featured-image figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--body);
+}
 .notice {
   border-left: 4px solid var(--brass);
   background: var(--sage-light);

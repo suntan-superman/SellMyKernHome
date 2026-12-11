@@ -2,6 +2,93 @@ import { networkArticles } from "./network-articles";
 
 export const articles = [
   {
+    slug: "california-seller-disclosure-requirements",
+    title: "California Seller Disclosure Requirements: What Bakersfield Homeowners Must Tell Buyers",
+    metaTitle: "California Seller Disclosure Requirements for Bakersfield Homes",
+    description: "Understand California home seller disclosure requirements, including known property defects, natural hazards and as-is sales in Bakersfield and Kern County.",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+    approvedForIndexing: true,
+    featuredImage: "/images/craftsman-home-exterior-v2.webp",
+    featuredImageAlt: "Illustrative California home exterior; not a property discussed in this guide",
+    sections: [
+      ["Why California requires seller disclosures", [
+        "California seller disclosure requirements help a prospective buyer evaluate a home's condition and location before completing a purchase. A disclosure is information for the buyer, not a promise that the home is defect-free. California's statutory forms also do not replace every other duty to disclose a fact that materially affects a property's value or desirability.",
+        "For a Bakersfield or Kern County homeowner, the starting point is to identify the property type and transaction. A conventional sale of a single-family home generally calls for a Transfer Disclosure Statement and, when the natural-hazard statute applies, a Natural Hazard Disclosure Statement. Other requirements depend on facts such as the home's age, mapped hazard location, association membership, and how recently the seller acquired it. A qualified professional can help determine which rules apply to a particular sale."
+      ]],
+      ["The California Transfer Disclosure Statement", [
+        "Civil Code sections 1102 and following govern the Real Estate Transfer Disclosure Statement, often called the TDS, for covered transfers of single-family residential property. Section 1102.6 supplies the statutory form. The seller answers questions about features, equipment, alterations, and known conditions. The form asks about matters such as additions made without necessary permits, significant defects or malfunctions, flooding or drainage, and other conditions known to the seller.",
+        "Answer from what you actually know, and distinguish observation from diagnosis. If a room had recurring water stains, describe the stains and any known leak or repair instead of assuming the underlying cause was permanently fixed. Keep previous inspection reports and repair records available for review. A seller should not treat a checked box or short answer as permission to omit a separate known material fact. If you learn something new, discuss how to amend an earlier disclosure in writing.",
+      ]],
+      ["Known defects, repairs, and unpermitted work", [
+        "Known material defects deserve a factual description. Examples could include a roof leak that returns during rain, cracks or movement associated with a foundation problem, past water intrusion, sewer backups, unsafe wiring, or recurring plumbing failure. These are examples, not claims that such problems exist in every older Bakersfield home. A repaired condition may still be relevant if the history or remaining uncertainty would matter to a buyer.",
+        "Additions and garage conversions call for particular care. If you know work was done without a required permit, or that final approval was never obtained, do not advertise the space as fully permitted based on appearance alone. Check the records you have, note what you do not know, and ask the appropriate city or county building department about the property's jurisdiction. The presence of electrical service or finished walls does not by itself establish permit status.",
+      ]],
+      ["Natural Hazard Disclosure and Kern County location checks", [
+        "Civil Code sections 1103 and following address natural-hazard disclosures for covered transfers. The Natural Hazard Disclosure Statement in section 1103.2 reports whether a property lies in specified mapped areas, including certain flood, dam inundation, fire, earthquake fault, and seismic hazard zones. The answers depend on the applicable maps and knowledge available for that property; a Kern County mailing address does not establish that a particular parcel lies in any designated zone.",
+        "California's MyHazards tool can help an owner begin checking hazards near an address. It is a screening resource, not a substitute for the required statement, current official maps, or transaction-specific review. Some buyers obtain a third-party natural-hazard report. Ask the person preparing a report which map edition and parcel were used, especially if boundaries have changed.",
+        "The natural-hazard law has its own transaction exemptions. Even where a statutory form does not apply, other disclosure requirements may remain. Do not infer from an exemption that every known hazard can be ignored."
+      ]],
+      ["When federal lead-based paint rules apply", [
+        "For most housing built before 1978, federal rules require a seller to disclose known lead-based paint or lead-based paint hazards, give the buyer available records and reports, provide the EPA's lead safety pamphlet, and include the required warning and acknowledgments in the contract. Buyers must generally receive an opportunity for a lead inspection or risk assessment unless that opportunity is properly changed or waived under the rule. The rule concerns known information; it does not require a seller to claim that lead paint is present without evidence.",
+        "There are federal exceptions, so age alone is a reason to check the rule rather than a complete legal conclusion. An older Bakersfield home with layers of paint is a practical example: gather any existing inspection or renovation records and use the current EPA materials before signing. A California TDS is not a substitute for the separate federal requirements."
+      ]],
+      ["HOA documents and property-specific rules", [
+        "If the home is a separate interest in a California common interest development, Civil Code section 4525 requires the owner to provide specified association documents to a prospective purchaser. Depending on what applies, these can include governing documents, budget and assessment information, and certain notices. Owners can request current documents from the association; documents already in the seller's possession may also be relevant. Some documents, such as recent board minutes, are supplied if requested under the statute.",
+        "An HOA disclosure is conditional: a home outside a covered association does not acquire this obligation simply because nearby homes have an HOA. If covered, verify dues, assessments, restrictions, and known violations."
+      ]],
+      ["Fire-hazard and recent-renovation disclosures", [
+        "Additional California rules can apply to specific homes. Under Civil Code section 1102.6f, a seller of a property covered by the TDS article in a high or very high fire hazard severity zone must give an additional notice if the home was built before January 1, 2010. The notice addresses wildfire-related features and, under the current statute, listed low-cost retrofits completed during the seller's ownership. Check the actual zone designation, construction date, and current statutory form before deciding whether the rule applies.",
+        "Civil Code section 1102.6h adds a different, conditional duty for a single-family home when the seller accepts an offer within 18 months after title was transferred to that seller. For offers accepted on or after July 1, 2024, the seller must disclose qualifying additions, structural modifications, alterations, or repairs performed by a contractor hired after acquisition. The statute also addresses contractor identity and contact information, with a contract-price threshold for the name requirement, and copies of permits the seller obtained. It provides an alternative way to direct the buyer to permit information when a contracted third party obtained permits and did not give the seller copies. This is not a universal rule for every renovation or every long-time owner.",
+        "For example, a recent owner who hired a contractor for a garage conversion should organize the contract, work description, contractor information, and permits, then ask a qualified adviser how section 1102.6h applies. A buyer should not have to guess whether a newly finished room was permitted."
+      ]],
+      ["Selling a house as-is in California", [
+        "Selling a house as-is in California usually describes the seller's proposed repair responsibility; it does not make a covered home exempt from disclosure law. Civil Code section 1102 says a waiver of that article's requirements is void, and section 1102.1 specifically addresses TDS delivery in an as-is sale. The natural-hazard article also rejects waiver of its requirements. Written as-is terms cannot erase known material facts.",
+        "A homeowner can compare repair and sale options without promising to fix everything. The important distinction is between negotiating what work will be done and withholding information the buyer is entitled to receive. Review the entire contract, including contingencies, inspection access, credits, assignment provisions, and closing terms. For a broader comparison, see the related Bakersfield as-is and home-selling guides below."
+      ]],
+      ["Exemptions, timing, and incomplete disclosures", [
+        "California's TDS and natural-hazard statutes list transaction-specific exemptions, including certain court-ordered sales, foreclosure-related transfers, and some fiduciary transfers. The details differ between statutes; a probate-related sale or transfer from a trust should be reviewed on its own facts. An exemption from one form is not a blanket exemption from other laws or the duty to disclose a known material fact. Federal lead rules and association-document duties have their own scopes as well.",
+        "For covered sales, the TDS and NHD are generally delivered as soon as practicable before title transfer. If a required disclosure or material amendment arrives after the buyer signs an offer, California law can provide a limited right to terminate, with timing determined by the method of delivery. A willful or negligent failure to perform the statutory disclosure duties can expose a person to liability for actual damages suffered by the buyer. These statutes do not say every error automatically voids a sale; the facts and applicable remedies matter. Do not wait until closing to raise a known problem."
+      ]],
+      ["A practical preparation checklist", [
+        "Confirm the property type, title holder, transaction structure, and who has authority to sign.",
+        "Collect prior inspection reports, repair invoices, permits, final approvals, and warranties.",
+        "Write down known leaks, foundation concerns, water damage, and plumbing or electrical issues.",
+        "Identify additions or garage conversions and verify known permit or approval status.",
+        "Check whether the parcel is in a designated hazard zone using current official information.",
+        "Check the home's construction year for possible federal lead disclosure requirements.",
+        "If an HOA applies, request current governing and assessment documents early.",
+        "If you acquired the home recently, review contractor work and Civil Code section 1102.6h.",
+        "Review drafts for accuracy and update them when new material information comes to light."
+      ]],
+      ["Before you choose a selling path", [
+        "You can compare a traditional listing, a sale in the home's current condition, or time to investigate and repair. Whatever path you consider, organize the facts first and ask for independent help with a disputed condition or an unfamiliar contract. SellMyKernHome is operated by Workside Software as a lead-generation and information service. It does not buy homes, provide brokerage services, represent sellers, or provide legal advice. An inquiry is a way to explore options, not a commitment to sell.",
+        "This guide is educational information, not legal advice or a complete list of disclosures for every transaction. Laws and forms can change. Consult a qualified California real estate attorney or licensed real estate professional about your property and individual circumstances."
+      ]],
+    ],
+    faq: [
+      ["Do I need a Transfer Disclosure Statement for every California home sale?", "No. The TDS article applies to covered transfers of single-family residential property and lists specific exemptions. Other disclosure duties may still apply to an exempt transaction. Ask a qualified professional to review your property and sale structure."],
+      ["Do I have to disclose an old roof leak that was repaired?", "A known history that materially affects value or desirability may still matter, even after repairs. Describe what happened, the work completed, and what remains uncertain; keep records and seek transaction-specific advice rather than assuming a repair erases the history."],
+      ["What if I do not know whether my garage conversion was permitted?", "Do not state that it was permitted without evidence. Gather the records you have, identify the uncertainty, and check with the building department responsible for the address. A professional can help you describe the condition accurately."],
+      ["Does every Kern County property need a Natural Hazard Disclosure Statement?", "The NHD article applies to covered transactions, and the form reports specified mapped zones for the particular property. It has exemptions. Check the actual parcel, current maps, and transaction instead of assuming every local property has the same hazard status."],
+      ["Can I sell as-is and skip disclosure forms?", "An as-is term does not waive the TDS or NHD when those laws apply. It also does not eliminate other applicable duties to disclose known material facts. Repair obligations and disclosure obligations are separate questions."],
+      ["When should I prepare disclosures?", "Start collecting records before marketing or negotiating so the information can be delivered promptly. The statutes require the applicable forms as soon as practicable before title transfer in covered sales; late delivery or a material amendment after an offer can trigger a time-limited buyer termination right. Confirm the details with a qualified professional."],
+    ],
+    sources: [
+      ["California Department of Real Estate: 2026 Real Estate Law, Civil Code excerpts (sections 1102, 1103 and 4525)", "https://www.dre.ca.gov/files/pdf/relaw/excerpts.pdf"],
+      ["California Legislature: California Law search", "https://leginfo.legislature.ca.gov/faces/codes.xhtml"],
+      ["U.S. Environmental Protection Agency: Lead-Based Paint Disclosure Rule", "https://www.epa.gov/lead/lead-based-paint-disclosure-rule-section-1018-title-x"],
+      ["California Governor's Office of Emergency Services: MyHazards map", "https://myhazards.caloes.ca.gov/"],
+    ],
+    related: [
+      ["/sell-your-house-bakersfield", "Compare ways to sell a Bakersfield home"],
+      ["/sell-house-as-is-bakersfield", "Understand selling a house as-is in Bakersfield"],
+      ["/sell-inherited-house-bakersfield", "Explore inherited-property questions in Bakersfield"],
+      ["/selling-situations/vacant-property", "Review a Kern County vacant-property situation"],
+      ["/contact", "Tell us about your property privately"],
+    ],
+  },
+  {
     slug: "sell-as-is-or-repair-bakersfield",
     title: "Sell As-Is or Make Repairs? A Bakersfield Homeowner's Guide",
     metaTitle: "Sell As-Is or Make Repairs in Bakersfield? | SMKH",
