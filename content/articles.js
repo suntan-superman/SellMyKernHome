@@ -1,6 +1,8 @@
+import { kernForeclosureArticle } from "./kern-foreclosure-article";
 import { networkArticles } from "./network-articles";
 
 export const articles = [
+  kernForeclosureArticle,
   {
     slug: "california-seller-disclosure-requirements",
     title: "California Seller Disclosure Requirements: What Bakersfield Homeowners Must Tell Buyers",

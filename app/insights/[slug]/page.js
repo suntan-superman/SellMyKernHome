@@ -53,6 +53,6 @@ export default async function ArticlePage({ params }) {
       <section><h2>Related guides</h2><ul className="source-links">{article.related.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></section>
       <aside className="article-disclaimer"><strong>About this service:</strong> {SITE_NAME} is a homeowner information and inquiry service operated by Workside Software. {SHORT_DISCLOSURE_TEXT} <Link href="/how-it-works#sharing-disclosure">Read how the service works.</Link></aside>
     </div></article>
-    <CTA title="Tell us about your property" />
+    <CTA title="Tell us about your property" {...article.cta} />
   </main>;
 }
