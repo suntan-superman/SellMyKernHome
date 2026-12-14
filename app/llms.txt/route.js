@@ -4,10 +4,10 @@ import { sellerPages } from "@/content/seller-pages";
 import { getDeploymentMarket } from "@/lib/markets";
 
 const marketFocus = {
-  "kern-ca": "Bakersfield and Kern County resources cover selling as-is or making repairs, water damage, inherited homes, tenant-occupied homes, and the cost of keeping a vacant property.",
-  "polk-fl": "Polk County resources cover selling a home with an older roof, comparing the cost of keeping a property, and planning around inherited property.",
-  "hidalgo-tx": "Hidalgo County resources cover inherited property and homes with multiple owners. A Spanish-language guide offers an introduction to local selling considerations.",
-  "baton-rouge-la": "East Baton Rouge Parish resources cover flood-damaged homes, inherited property, and Louisiana succession considerations.",
+  "kern-ca": "Bakersfield and Kern County resources cover foreclosure, disclosures, repairs, water damage, inherited homes, tenant-occupied homes, and the cost of keeping a vacant property.",
+  "polk-fl": "Polk County resources include Florida foreclosure and disclosure guidance, occupied rentals, roof and water damage, inherited homes, and carrying costs.",
+  "hidalgo-tx": "Hidalgo County resources cover Texas foreclosure and disclosures, repairs, water damage, occupied rentals, carrying costs, and inherited or co-owned homes. A Spanish-language introduction is also available.",
+  "baton-rouge-la": "East Baton Rouge Parish resources cover Louisiana foreclosure and disclosures, repairs, flood damage, occupied rentals, carrying costs, inherited property, and succession.",
 };
 
 function getLocalGuides(market) {
@@ -25,7 +25,7 @@ function getLocalGuides(market) {
     if (!article.approvedForIndexing || !isArticleForMarket(article, market.id)) continue;
 
     const path = article.route || `/insights/${article.slug}`;
-    // Expansion sites also enforce an explicit public route list in the proxy.
+    // Expansion sites also enforce a public route list in the proxy.
     const publiclyRouted = market.id === "kern-ca" ? !article.route : allowedPaths.includes(path);
     if (!publiclyRouted) continue;
 

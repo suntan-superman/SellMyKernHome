@@ -2,7 +2,7 @@
 // the first publication date; change updated only for a meaningful revision.
 export const networkArticles = [
   {
-    marketId: "kern-ca", slug: "selling-inherited-house-kern-county",
+    marketId: "kern-ca", slug: "selling-inherited-house-kern-county", topic: "inheritance",
     title: "Selling an Inherited House in Kern County: What Homeowners Should Know",
     description: "Organize ownership, authority, expenses, condition, and selling options for an inherited home in Bakersfield or Kern County.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -18,7 +18,7 @@ export const networkArticles = [
     related: [["/tools/home-carrying-cost-calculator", "Estimate ongoing home costs"], ["/tools/home-sale-net-proceeds-calculator", "Compare possible net proceeds"], ["/sell-inherited-house-bakersfield", "Inherited-home selling options"], ["/contact", "Ask about your property"]],
   },
   {
-    marketId: "kern-ca", slug: "selling-tenant-occupied-house-bakersfield",
+    marketId: "kern-ca", slug: "selling-tenant-occupied-house-bakersfield", topic: "tenant-occupied",
     title: "Selling a Tenant-Occupied House in Bakersfield",
     description: "Review leases, access, expenses, buyer options, and tenant rights before planning the sale of a Bakersfield rental home.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -34,7 +34,7 @@ export const networkArticles = [
     related: [["/sell-rental-property-bakersfield", "Rental-property selling considerations"], ["/tools/home-carrying-cost-calculator", "Estimate holding expenses"], ["/tools/home-sale-net-proceeds-calculator", "Compare net proceeds"], ["/contact", "Start a private property inquiry"]],
   },
   {
-    marketId: "kern-ca", slug: "vacant-house-carrying-costs-kern-county",
+    marketId: "kern-ca", slug: "vacant-house-carrying-costs-kern-county", topic: "carrying-costs",
     title: "What Does It Cost to Keep a Vacant House in Kern County?",
     description: "Identify mortgage, tax, insurance, utility, upkeep, and security costs before deciding how long to hold a vacant Kern County home.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -66,7 +66,7 @@ export const networkArticles = [
     related: [["/tools/home-sale-net-proceeds-calculator", "Compare net proceeds"], ["/tools/home-carrying-cost-calculator", "Estimate holding costs"], ["/tools/which-selling-option-fits-me", "Explore selling options"], ["/contact", "Ask about your property"]],
   },
   {
-    marketId: "polk-fl", slug: "home-carrying-costs-polk-county",
+    marketId: "polk-fl", slug: "home-carrying-costs-polk-county", topic: "carrying-costs",
     title: "Understanding the Cost of Holding a Home in Polk County",
     description: "Add up Polk County property taxes, insurance, mortgage, utilities, and maintenance when comparing whether to keep or sell a home.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -82,7 +82,7 @@ export const networkArticles = [
     related: [["/tools/home-carrying-cost-calculator", "Calculate carrying costs"], ["/tools/home-sale-net-proceeds-calculator", "Compare hypothetical net proceeds"], ["/insights/selling-house-old-roof-polk-county", "Planning around an older roof"], ["/contact", "Start a property inquiry"]],
   },
   {
-    marketId: "polk-fl", slug: "selling-inherited-house-polk-county",
+    marketId: "polk-fl", slug: "selling-inherited-house-polk-county", topic: "inheritance",
     title: "Selling an Inherited House in Polk County, Florida",
     description: "A Polk County homeowner guide to estate authority, title, shared decisions, ongoing costs, and possible sale paths.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -98,7 +98,7 @@ export const networkArticles = [
     related: [["/tools/home-carrying-cost-calculator", "Estimate ongoing costs"], ["/tools/home-sale-net-proceeds-calculator", "Compare selling scenarios"], ["/insights/home-carrying-costs-polk-county", "Cost of holding a Polk County home"], ["/contact", "Ask about your property"]],
   },
   {
-    marketId: "hidalgo-tx", slug: "selling-inherited-house-hidalgo-county",
+    marketId: "hidalgo-tx", slug: "selling-inherited-house-hidalgo-county", topic: "inheritance",
     title: "Selling an Inherited House in Hidalgo County, Texas",
     description: "Organize title, heirs, mortgage, property condition, and selling choices for an inherited Hidalgo County home.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -163,7 +163,7 @@ export const networkArticles = [
     related: [["/insights/selling-inherited-house-east-baton-rouge", "Practical decisions for an inherited parish home"], ["/tools/home-carrying-cost-calculator", "Estimate ongoing expenses"], ["/tools/home-sale-net-proceeds-calculator", "Compare selling scenarios"], ["/contact", "Start a private inquiry"]],
   },
   {
-    marketId: "baton-rouge-la", slug: "selling-flood-damaged-house-baton-rouge",
+    marketId: "baton-rouge-la", slug: "selling-flood-damaged-house-baton-rouge", topic: "water-damage",
     title: "Selling a Flood-Damaged House in Baton Rouge",
     description: "Organize flood records, insurance documents, repair estimates, and sale alternatives for a Baton Rouge home with water damage.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
@@ -179,7 +179,7 @@ export const networkArticles = [
     related: [["/tools/home-sale-net-proceeds-calculator", "Compare hypothetical net proceeds"], ["/tools/home-carrying-cost-calculator", "Estimate holding costs"], ["/tools/which-selling-option-fits-me", "Explore selling paths"], ["/contact", "Ask about your property"]],
   },
   {
-    marketId: "baton-rouge-la", slug: "selling-inherited-house-east-baton-rouge",
+    marketId: "baton-rouge-la", slug: "selling-inherited-house-east-baton-rouge", topic: "inheritance",
     title: "Selling an Inherited House in East Baton Rouge Parish",
     description: "Practical questions about upkeep, occupancy, repairs, shared decisions, and selling alternatives for an inherited parish home.",
     published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,

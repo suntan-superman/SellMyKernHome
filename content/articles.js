@@ -1,10 +1,11 @@
-import { kernForeclosureArticle } from "./kern-foreclosure-article";
-import { networkArticles } from "./network-articles";
+import { kernForeclosureArticle } from "./kern-foreclosure-article.js";
+import { networkArticles } from "./network-articles.js";
+import { localizedArticles } from "./localized-articles.js";
 
 export const articles = [
   kernForeclosureArticle,
   {
-    slug: "california-seller-disclosure-requirements",
+    slug: "california-seller-disclosure-requirements", topic: "disclosure",
     title: "California Seller Disclosure Requirements: What Bakersfield Homeowners Must Tell Buyers",
     metaTitle: "California Seller Disclosure Requirements for Bakersfield Homes",
     description: "Understand California home seller disclosure requirements, including known property defects, natural hazards and as-is sales in Bakersfield and Kern County.",
@@ -91,7 +92,7 @@ export const articles = [
     ],
   },
   {
-    slug: "sell-as-is-or-repair-bakersfield",
+    slug: "sell-as-is-or-repair-bakersfield", topic: "as-is",
     title: "Sell As-Is or Make Repairs? A Bakersfield Homeowner's Guide",
     metaTitle: "Sell As-Is or Make Repairs in Bakersfield? | SMKH",
     description: "Should you repair your Bakersfield house before selling? Compare as-is sales, renovation costs, net proceeds, and your options.",
@@ -124,7 +125,7 @@ export const articles = [
     related: [["/tools/home-sale-net-proceeds-calculator", "Try the home sale net proceeds calculator"], ["/sell-house-as-is-bakersfield", "Read the Bakersfield guide to selling a house as-is"], ["/sell-your-house-bakersfield", "Compare Bakersfield home-selling options"], ["/insights/sell-water-damaged-house-bakersfield", "Consider options for a water-damaged Bakersfield home"], ["/contact", "Tell us about your property"]],
   },
   {
-    slug: "sell-water-damaged-house-bakersfield",
+    slug: "sell-water-damaged-house-bakersfield", topic: "water-damage",
     title: "Selling a Water-Damaged House in Bakersfield: Options to Compare",
     metaTitle: "Selling a Water-Damaged House in Bakersfield | SMKH",
     description: "A Bakersfield homeowner guide to documenting water damage, checking insurance and repair records, comparing repair and as-is options, and planning a property inquiry.",
@@ -195,6 +196,7 @@ export const articles = [
     related: [["/sell-your-house-bakersfield", "Compare Bakersfield home-selling options"]],
   },
   ...networkArticles,
+  ...localizedArticles,
 ];
 
 export function isArticleForMarket(article, marketId) {

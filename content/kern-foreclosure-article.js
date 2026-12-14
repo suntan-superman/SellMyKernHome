@@ -1,5 +1,5 @@
 export const kernForeclosureArticle = {
-  slug: "kern-county-foreclosure-selling-before-auction",
+  slug: "kern-county-foreclosure-selling-before-auction", topic: "foreclosure",
   marketId: "kern-ca",
   title: "Facing Foreclosure in Kern County? Your Options for Selling Before Auction",
   metaTitle: "Selling Before Foreclosure Auction in Kern County, CA",

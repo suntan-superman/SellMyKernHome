@@ -1,16 +1,16 @@
 import { test, expect } from "@playwright/test";
-import { networkArticles } from "../../content/network-articles.js";
+import { articles, isArticleForMarket } from "../../content/articles.js";
 import { MARKETS } from "../../lib/markets.js";
 
 const marketId = process.env.WORKSIDE_MARKET_ID || "kern-ca";
 const market = MARKETS[marketId];
-const articles = networkArticles.filter((item) => item.marketId === marketId);
+const publicArticles = articles.filter((item) => item.approvedForIndexing && isArticleForMarket(item, marketId));
 
 test("published market guides are discoverable, canonical, structured, and responsive", async ({ page }) => {
   const insights = await page.goto("/insights");
   expect(insights?.status()).toBe(200);
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
-  for (const article of articles) {
+  for (const article of publicArticles) {
     const route = article.route || `/insights/${article.slug}`;
     await expect(page.locator(`a[href="${route}"]`).first()).toBeVisible();
     expect(sitemap).toContain(`https://${market.domain}${route}`);

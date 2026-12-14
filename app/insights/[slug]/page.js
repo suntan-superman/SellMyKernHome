@@ -3,8 +3,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
+import RelatedResources from "@/components/RelatedResources";
 import JsonLd from "@/components/JsonLd";
 import { articles, getArticle, isArticleForMarket } from "@/content/articles";
+import { getMarketRuntimeConfig } from "@/lib/markets";
 import { SHORT_DISCLOSURE_TEXT } from "@/lib/disclosures";
 import { PUBLIC_MARKET, SITE_NAME, absoluteUrl, buildPageMetadata } from "@/lib/site";
 
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }) {
 export default async function ArticlePage({ params }) {
   const article = getArticle((await params).slug, PUBLIC_MARKET.id);
   if (!article?.approvedForIndexing) notFound();
+  const isKern = PUBLIC_MARKET.id === "kern-ca";
+  const inquiryEnabled = getMarketRuntimeConfig().features.inquiry;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -51,8 +55,8 @@ export default async function ArticlePage({ params }) {
       {article.faq?.length ? <section><h2>Frequently asked questions</h2>{article.faq.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}</section> : null}
       <section><h2>Authoritative resources</h2><ul className="source-links">{article.sources.map(([label, href]) => <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></section>
       <section><h2>Related guides</h2><ul className="source-links">{article.related.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></section>
-      <aside className="article-disclaimer"><strong>About this service:</strong> {SITE_NAME} is a homeowner information and inquiry service operated by Workside Software. {SHORT_DISCLOSURE_TEXT} <Link href="/how-it-works#sharing-disclosure">Read how the service works.</Link></aside>
+      <aside className="article-disclaimer"><strong>About this service:</strong> {SITE_NAME} is a homeowner {inquiryEnabled ? "information and inquiry service" : "education website"} operated by Workside Software. {isKern ? <>{SHORT_DISCLOSURE_TEXT} <Link href="/how-it-works#sharing-disclosure">Read how the service works.</Link></> : <>Workside Software does not purchase homes, act as a real estate brokerage, or represent buyers or sellers. {inquiryEnabled && <>Property inquiries go to authorized Workside staff. <Link href="/privacy-policy">Read the privacy policy.</Link></>}</>}</aside>
     </div></article>
-    <CTA title="Tell us about your property" {...article.cta} />
+    {inquiryEnabled ? <CTA title="Tell us about your property" {...article.cta} /> : <RelatedResources title="Explore homeowner guides" links={[["/insights", "Read more guides for your area"]]} />}
   </main>;
 }
