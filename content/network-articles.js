@@ -2,20 +2,105 @@
 // the first publication date; change updated only for a meaningful revision.
 export const networkArticles = [
   {
-    marketId: "kern-ca", slug: "selling-inherited-house-kern-county", topic: "inheritance",
-    title: "Selling an Inherited House in Kern County: What Homeowners Should Know",
-    description: "Organize ownership, authority, expenses, condition, and selling options for an inherited home in Bakersfield or Kern County.",
-    published: "2026-12-05", updated: "2026-12-05", approvedForIndexing: true,
+    marketId: "kern-ca",
+    slug: "selling-inherited-house-kern-county",
+    topic: "inheritance",
+    title: "Selling an Inherited House in Bakersfield: Where to Start",
+    description: "Start with a practical Bakersfield checklist for inherited homes. Verify who can act, organize title and probate documents, and compare realistic selling options.",
+    published: "2026-12-05",
+    updated: "2026-12-17",
+    approvedForIndexing: true,
     sections: [
-      ["Start with ownership and authority", ["Before discussing a sale price, find out how the home was titled and who can make decisions for it. A person named in a will, a beneficiary, a trustee, and the owner shown on the deed may have different roles. Gather the deed, any trust or will, death certificate, and existing court papers; avoid sending those documents through a general inquiry form.", "California Courts explains that the transfer process depends on the property and how it was owned. Some estates need court involvement and others may use a different procedure. If the family is unsure who may sign a sale agreement, ask a California estate attorney to review the documents before anyone promises a closing date or accepts an offer."]],
-      ["Make a shared property file", ["Create one list of the mortgage servicer, insurance company, utilities, tax bills, association dues, occupants, keys, and known repairs. Record who is paying each bill. Keep copies of statements and receipts so relatives can discuss actual costs rather than estimates. The Kern County Assessor-Recorder can help identify recorded property information; it cannot decide who has authority for your family.", "If several people have an interest, agree on a practical way to share documents and decisions. A family member living nearby may be able to inspect the home, while another manages payments. That division of work is useful, but it does not establish legal authority to sell. Note disagreements early and obtain independent advice instead of letting an informal arrangement become a transaction assumption."]],
-      ["Protect the home while decisions are pending", ["Check whether the home is occupied and whether its insurance remains appropriate. If it is vacant, ask the insurer about vacancy conditions; maintain reasonable security, utilities, and regular checks. Do not enter an unsafe building or remove another person's belongings without understanding the legal position. Keep photos, repair estimates, and maintenance records together.", "A mortgage, taxes, insurance, utilities, yard care, and security may continue even while the estate is being sorted out. Enter your own numbers in the carrying cost calculator to see how a delay changes the family's cash outflow. The result is a planning aid, not a prediction of a particular sale or legal expense."]],
-      ["Compare more than one path", ["The family may consider keeping the home, renting it, making selected repairs, listing it in its present condition, or reviewing an as-is proposal. Each path has different work, timing, costs, and uncertainty. A higher expected sale price is not necessarily a higher net result after repairs, carrying expenses, and selling costs.", "Use the net proceeds calculator to compare your own assumptions. Ask for written repair estimates and written transaction terms. If a proposal uses the word as-is, still review contingencies, deposits, assignment provisions, costs, and who is expected to deliver possession. No website can determine which option is best without the property facts and the family's goals."]],
-      ["Questions worth resolving before signing", ["Who is shown on title? Is there a trust, will, court appointment, or other transfer document? Are there multiple heirs or co-owners? Are there liens, a mortgage, tenants, or personal property to address? Who will pay ongoing bills? Which professional can explain the estate's tax and legal position?", "Write the answers down and identify which are verified versus still uncertain. An estate attorney can address authority and process; a tax professional can address tax consequences; and a real-estate professional can help compare a listing with other approaches. Workside Software provides general information and collects homeowner inquiries, not professional representation."]],
+      [
+        "First, separate caring for the house from selling it",
+        [
+          "You may be the relative who has the keys, pays the utilities or checks on the home. That can make you the best person to organize information. Before anyone accepts an offer or names a closing date, establish who can act for the house and which decisions need professional review.",
+          "Start a property folder with three lists. Record what you know, which documents support it, and which questions need a decision. For example, “I have a copy of the deed” is different from “a title professional confirmed current ownership.” Keep sensitive estate records in a private place and share them only through an appropriate channel with the people reviewing the transaction."
+        ]
+      ],
+      [
+        "Gather the ownership papers for a probate or title conversation",
+        [
+          "Find the most recent recorded deed you can locate, the death certificate, any will or trust, and existing court filings or appointment papers. If one person believes they are the executor and another believes a trust owns the home, put both claims next to the records that support them. List co-owners, heirs or beneficiaries whose interests may need to be considered.",
+          "California Courts explains that the way property was held and the estate’s circumstances affect whether formal probate is needed or another transfer process may apply. The Kern County Assessor-Recorder is a starting point for locating local property records. Ask a California probate or estate attorney to review the actual documents and explain who may sign, what approvals or notices could be needed, and what must happen before marketing or accepting a sale. The right process depends on the property and estate."
+        ]
+      ],
+      [
+        "Make a short plan for the house while authority is being checked",
+        [
+          "Write down who occupies the property, who has access, which bills are due soon and what needs attention. A mortgage statement, property tax bill, insurance policy and any lease will help you see immediate costs and commitments. If the house is empty, ask the insurer how vacancy affects coverage and arrange appropriate upkeep. If someone lives there, confirm access and possession questions with qualified help before changing locks, moving belongings or planning showings.",
+          "For example, suppose two siblings are handling a vacant Bakersfield house and one wants to start repairs. They can collect a repair quote and record bills while an attorney checks the trust and title. They can also compare the cost of waiting an extra month using their own mortgage, insurance, utilities and upkeep figures. Those steps help the family plan while questions about spending and signing authority are resolved."
+        ]
+      ],
+      [
+        "Compare your selling options on net proceeds and effort",
+        [
+          "Ask a qualified local real estate professional how a sale in the home’s current condition might compare with making selected repairs first. For each option, note expected sale proceeds, written repair quotes, time and monthly holding costs, possible selling costs, and any payoff amounts you are able to verify. If you consider an as-is proposal, review the written conditions, who pays which costs and the possession terms. Consider keeping or renting the home if that fits the family’s goals and legal circumstances.",
+          "Use the carrying-cost and net-proceeds calculators below to compare scenarios with your own assumptions. Bring estate and tax questions to the appropriate licensed professionals, especially if you are unsure how sale proceeds or expenses should be handled."
+        ]
+      ],
+      [
+        "Prepare the next conversation",
+        [
+          "Before contacting a professional, summarize the facts in a single page. Note the property address, what the deed shows, whether an estate or trust process has started, occupancy, bills coming due, repair concerns and which relatives or co-owners need to be involved. Mark unanswered questions and keep the supporting paperwork ready for a secure exchange.",
+          "SellMyKernHome is operated by Workside Software and provides education and a homeowner inquiry service only. Workside Software does not buy houses, act as a real estate brokerage or represent buyers or sellers. Use the inquiry form for a general property question and keep estate documents out of the form."
+        ]
+      ]
     ],
-    faq: [["Does inheriting a home automatically let me sell it?", "Not necessarily. The deed, estate documents, and applicable process determine who may act. Ask a qualified California professional when authority is unclear."], ["Can the family sell without repairing everything?", "A sale in current condition may be possible, but price, buyer terms, disclosures, and the property's condition still matter."], ["What if several relatives disagree?", "Pause commitments and seek independent estate advice. Do not assume one person's willingness to sell binds everyone else."]],
-    sources: [["California Courts: Guide to property after someone dies", "https://selfhelp.courts.ca.gov/probate"], ["California Courts: Inventory and estimate property value", "https://selfhelp.courts.ca.gov/probate/inventory-estimate-value"], ["Kern County Assessor-Recorder", "https://www.kerncounty.com/government/departments/assessor-recorder/contact-about/contact-assessor-recorder"]],
-    related: [["/tools/home-carrying-cost-calculator", "Estimate ongoing home costs"], ["/tools/home-sale-net-proceeds-calculator", "Compare possible net proceeds"], ["/sell-inherited-house-bakersfield", "Inherited-home selling options"], ["/contact", "Ask about your property"]],
+    faq: [
+      [
+        "Can I accept an offer if I am named in the will?",
+        "Confirm who has authority to sign before making a commitment. The will is one part of the review. A California probate or estate attorney can explain how the deed, estate documents and any court process affect the proposed sale."
+      ],
+      [
+        "Does every inherited house in Kern County go through formal probate?",
+        "The route depends on the ownership and estate facts. California Courts describes several ways property may transfer, and an attorney can help identify what applies to your situation."
+      ],
+      [
+        "Should we make repairs before talking about a sale?",
+        "Consider estimates and immediate upkeep first. Before authorizing larger work, confirm who can approve it and compare likely net proceeds, timing and buyer terms for an as-is sale and a sale after selected repairs."
+      ]
+    ],
+    sources: [
+      [
+        "California Courts: Guide to property after someone dies",
+        "https://selfhelp.courts.ca.gov/probate"
+      ],
+      [
+        "California Courts: When formal probate may not be needed",
+        "https://selfhelp.courts.ca.gov/probate/simple-transfer"
+      ],
+      [
+        "Kern County Superior Court: Self-help resources",
+        "https://www.kern.courts.ca.gov/self-help"
+      ],
+      [
+        "Kern County Assessor-Recorder",
+        "https://www.kerncounty.com/government/departments/assessor-recorder/contact-about/contact-assessor-recorder"
+      ]
+    ],
+    related: [
+      [
+        "/sell-inherited-house-bakersfield",
+        "Review inherited-home selling options"
+      ],
+      [
+        "/sell-house-as-is-bakersfield",
+        "Compare selling the property as-is"
+      ],
+      [
+        "/tools/home-carrying-cost-calculator",
+        "Estimate ongoing home costs"
+      ],
+      [
+        "/tools/home-sale-net-proceeds-calculator",
+        "Compare possible net proceeds"
+      ],
+      [
+        "/contact",
+        "Ask a question about your property"
+      ]
+    ]
   },
   {
     marketId: "kern-ca", slug: "selling-tenant-occupied-house-bakersfield", topic: "tenant-occupied",
