@@ -277,7 +277,7 @@ export const localizedArticles = Object.entries(localArticleVariants).flatMap(([
   const existing = networkArticles.filter((article) => article.marketId === marketId && article.approvedForIndexing && article.topic);
   const localTopics = { ...Object.fromEntries(existing.map((article) => [article.topic, article])), ...variants };
   return Object.entries(variants).map(([topic, variant]) => {
-    const { localHeading, local, sources, ...metadata } = variant;
+    const { localHeading, local, sources, updated = publishedDate, ...metadata } = variant;
     const shared = articleTopics[topic];
     const guides = shared.related.map((key) => {
       const article = localTopics[key];
@@ -288,7 +288,7 @@ export const localizedArticles = Object.entries(localArticleVariants).flatMap(([
       topic,
       marketId,
       published: publishedDate,
-      updated: publishedDate,
+      updated,
       approvedForIndexing: true,
       sections: [[localHeading, local], ...shared.sections],
       faq: shared.faq,

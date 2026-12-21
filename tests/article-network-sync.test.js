@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { articles, isArticleForMarket } from "../content/articles.js";
 import { MARKET_ARTICLE_ROUTES } from "../content/article-routes.js";
 import { MARKETS } from "../lib/markets.js";
+import { expansionContent } from "../content/expansion-markets.js";
 
 // These existing supplements have a local legal, language, or property focus.
 const marketSupplements = new Map([
@@ -55,5 +56,17 @@ test("the market route catalog publishes each approved guide once and keeps draf
   }
   for (const draft of articles.filter((article) => !article.approvedForIndexing)) {
     assert.ok(!MARKET_ARTICLE_ROUTES[draft.marketId || "kern-ca"].includes(pathFor(draft)), draft.slug);
+  }
+});
+
+test("market home and insights discovery links use published local guides and tools", () => {
+  const tools = new Set(["/tools/home-sale-net-proceeds-calculator", "/tools/home-carrying-cost-calculator", "/tools/which-selling-option-fits-me"]);
+  for (const [market, content] of Object.entries(expansionContent)) {
+    const paths = content.sections.flatMap(({ link }) => link ? [link[0]] : []);
+    assert.ok(paths.length > 0, market);
+    assert.equal(new Set(paths).size, paths.length, market);
+    for (const path of paths) {
+      assert.ok(MARKET_ARTICLE_ROUTES[market].includes(path) || tools.has(path), `${market}: ${path}`);
+    }
   }
 });

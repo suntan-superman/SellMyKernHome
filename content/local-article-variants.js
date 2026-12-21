@@ -171,12 +171,15 @@ export const localArticleVariants = {
       slug: "sell-as-is-or-repair-hidalgo-county",
       title: "Sell As-Is or Make Repairs in Hidalgo County? How to Compare",
       description: "Compare selling a Hidalgo County home as-is with making repairs first. Weigh contractor costs, buyer conditions, timing and likely net proceeds.",
-      localHeading: "Use the condition of the home and who can approve the work",
+      updated: "2026-12-21",
+      localHeading: "Prepare property records and repair questions before selling",
       local: [
         "A Mission home with an addition that has unclear records calls for a different decision from a Weslaco home that needs paint or flooring. Gather the construction records and ask the responsible city or county office about permit history before treating a major repair or conversion as straightforward. Check contractor scope, who obtains permits and what must be inspected before setting a budget.",
+        "For a house within Edinburg city limits, use the City’s Permit Center to find the Building Safety office and its residential permit and inspection resources. Bring the property address and any permit number you have. Ask what records are available for the addition before comparing the costs of keeping it as-is and doing more work.",
         "If siblings or other co-owners are deciding together, confirm who can commit to repairs and who must sign a sale agreement. Set a written budget and agree on which approvals you need before committing to a contractor. Have a Texas professional review any applicable seller notice, including discussion of known water damage or other issues, when comparing both sale options."
       ],
       sources: [
+        ["City of Edinburg Permit Center", "https://www.cityofedinburg.com/departments/building_safety/permit_center.php"],
         [
           "Hidalgo County residential construction requirements",
           "https://www.hidalgocounty.us/507/Residential-Requirements-for-Constructio"
@@ -308,11 +311,14 @@ export const localArticleVariants = {
     "as-is": {
       slug: "sell-as-is-or-repair-east-baton-rouge",
       title: "Sell As-Is or Make Repairs in East Baton Rouge Parish? How to Compare",
-      description: "Compare an as-is sale with repairing a Baton Rouge area home first. Review repair scope, title, flood considerations and expected net proceeds.",
+      metaTitle: "Selling a House As-Is in Baton Rouge | Sell My Baton Rouge Home",
+      description: "Compare selling a Baton Rouge house as-is with making repairs first. Use written terms, flood and repair records, and estimated net proceeds.",
+      updated: "2026-12-21",
       localHeading: "Resolve floodplain and ownership questions before pricing work",
       local: [
         "In East Baton Rouge Parish, a home with prior water entry may need more than a cosmetic budget. Ask the permit or floodplain office which rules apply at the address before committing to structural work. A written remediation scope should state what the contractor will remove, dry, repair or inspect. Compare bids on the same scope so one does not look cheaper simply because it excludes needed work.",
-        "If the house came through a family succession, ask an attorney or closing professional who can sign and whether a judgment or other documents must be recorded first. Keep the ownership timeline separate from the repair schedule. Updating floors or fixtures may make a home easier to show, but a buyer’s approval and closing may still depend on title, insurance and inspection. Review your Louisiana disclosure responsibilities for either sale path."
+        "If the house came through a family succession, ask an attorney or closing professional who can sign and whether a judgment or other documents must be recorded first. Keep the ownership timeline separate from the repair schedule. Updating floors or fixtures may make a home easier to show, but a buyer’s approval and closing may still depend on title, insurance and inspection. Review your Louisiana disclosure responsibilities for either sale path.",
+        "When you compare a written as-is proposal with a repair-and-list scenario, make separate notes about the price, seller-paid expenses, proposed credits, and payoff amounts. Mark which figures come from a contractor, which come from an offer, and which you still need to verify. Use those figures in the net proceeds calculator before you compare timelines."
       ],
       sources: [
         [

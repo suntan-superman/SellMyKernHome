@@ -196,7 +196,8 @@ test("indexed pages use contextual links and do not promote draft article URLs",
   for (const route of ["app/how-it-works/page.js", "app/about/page.js", "app/faq/page.js", "app/contact/page.js", "app/insights/page.js"]) {
     assert.match(read(route), /<RelatedResources/);
   }
-  assert.equal((sellerPages.match(/\/insights\//g) || []).length, 1);
+  const guideLinks = [...sellerPages.matchAll(/"(\/insights\/[^"]+)"/g)].map(([, href]) => href);
+  for (const href of guideLinks) assert.ok(MARKET_ARTICLE_ROUTES["kern-ca"].includes(href), href);
   assert.match(sellerPages, /\/insights\/sell-as-is-or-repair-bakersfield/);
   for (const draft of ["selling-inherited-property-kern-county", "options-when-house-needs-major-repairs", "questions-before-signing-property-purchase-agreement"]) assert.doesNotMatch(sellerPages, new RegExp(draft));
 });
