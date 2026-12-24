@@ -2,87 +2,129 @@
 // the first publication date; change updated only for a meaningful revision.
 export const networkArticles = [
   {
-    marketId: "kern-ca",
-    slug: "selling-inherited-house-kern-county",
-    topic: "inheritance",
-    title: "Selling an Inherited House in Bakersfield: Where to Start",
-    description: "Start with a practical Bakersfield checklist for inherited homes. Verify who can act, organize title and probate documents, and compare realistic selling options.",
-    published: "2026-12-05",
-    updated: "2026-12-17",
-    approvedForIndexing: true,
-    sections: [
+    "marketId": "kern-ca",
+    "slug": "selling-inherited-house-kern-county",
+    "topic": "inheritance",
+    "title": "Selling an Inherited House in Bakersfield: Where to Start",
+    "description": "Selling an inherited house in Bakersfield with multiple heirs? Learn which ownership documents to check, how to track expenses and how to compare sale options.",
+    "published": "2026-12-05",
+    "updated": "2026-12-24",
+    "approvedForIndexing": true,
+    "sections": [
       [
-        "First, separate caring for the house from selling it",
+        "Start by identifying who owns the house and who can act",
         [
-          "You may be the relative who has the keys, pays the utilities or checks on the home. That can make you the best person to organize information. Before anyone accepts an offer or names a closing date, establish who can act for the house and which decisions need professional review.",
-          "Start a property folder with three lists. Record what you know, which documents support it, and which questions need a decision. For example, “I have a copy of the deed” is different from “a title professional confirmed current ownership.” Keep sensitive estate records in a private place and share them only through an appropriate channel with the people reviewing the transaction."
+          "If several relatives inherit a Bakersfield house, they may agree that selling makes sense but still have different roles. The person with the keys may be best placed to check on repairs. A relative named in a will may expect to receive part of the proceeds. Before anyone accepts an offer, check who holds title, who can sign for a sale, and what review or approvals may be required.",
+          "Find the most recent recorded deed, the death certificate, any will or trust, and recorded changes or court appointment papers you already have. Start with the Kern County Assessor-Recorder to locate property records. A tax bill helps identify the parcel and expenses, but use the deed and other title records to check ownership. An estate attorney and title professional can help resolve questions when the deed, family understanding and estate papers differ.",
+          "Make a private summary with three columns for the fact, the document supporting it and the remaining question. For example, record that one sibling has a copy of the deed, then ask whether a newer deed exists or whether the title was held in trust. Keep the full documents for a secure exchange with the professionals reviewing the property."
         ]
       ],
       [
-        "Gather the ownership papers for a probate or title conversation",
+        "Compare probate, trust administration and joint ownership",
         [
-          "Find the most recent recorded deed you can locate, the death certificate, any will or trust, and existing court filings or appointment papers. If one person believes they are the executor and another believes a trust owns the home, put both claims next to the records that support them. List co-owners, heirs or beneficiaries whose interests may need to be considered.",
-          "California Courts explains that the way property was held and the estate’s circumstances affect whether formal probate is needed or another transfer process may apply. The Kern County Assessor-Recorder is a starting point for locating local property records. Ask a California probate or estate attorney to review the actual documents and explain who may sign, what approvals or notices could be needed, and what must happen before marketing or accepting a sale. The right process depends on the property and estate."
+          "In a formal probate case, the court appoints a personal representative. Check the appointment papers and the authority granted before assuming a representative can sign a sale. California Probate Code section 10501 requires court supervision for a real estate sale when the representative has only limited authority under the Independent Administration of Estates Act. The California Courts formal probate guide explains that some actions can require notice or court approval. Ask counsel what applies to the proposed sale and timing.",
+          "If the house is held in a trust, confirm who is serving as trustee and what the trust allows. California Probate Code section 16226 addresses a trustee’s power to dispose of property, subject to applicable limits, including the trust terms. If the power is vested in two or more trustees, section 15620 generally calls for unanimous action unless the trust instrument provides otherwise. A beneficiary’s right to receive a share of trust property is distinct from the trustee’s authority to sell.",
+          "If the deed lists multiple owners, confirm how they hold title. California Courts describes how the right of survivorship can affect transfer. Different titles and estate circumstances can mean different steps. If several people are already owners, ask which ownership interests are involved, what signatures are required, and whether title needs updating before a sale. Being one of several heirs does not by itself authorize the sale of the whole property."
         ]
       ],
       [
-        "Make a short plan for the house while authority is being checked",
+        "Coordinate the family without confusing agreement with signing authority",
         [
-          "Write down who occupies the property, who has access, which bills are due soon and what needs attention. A mortgage statement, property tax bill, insurance policy and any lease will help you see immediate costs and commitments. If the house is empty, ask the insurer how vacancy affects coverage and arrange appropriate upkeep. If someone lives there, confirm access and possession questions with qualified help before changing locks, moving belongings or planning showings.",
-          "For example, suppose two siblings are handling a vacant Bakersfield house and one wants to start repairs. They can collect a repair quote and record bills while an attorney checks the trust and title. They can also compare the cost of waiting an extra month using their own mortgage, insurance, utilities and upkeep figures. Those steps help the family plan while questions about spending and signing authority are resolved."
+          "Agree on who will circulate updates, who can get written estimates, and which questions require professional review. Keep one log of decisions, costs, open questions and deadlines. Make each proposed decision specific. For example, ask whether the family wants to compare a sale in the current condition with limited repairs. Save approvals and objections alongside the relevant estimates and identify who actually has authority to act.",
+          "Suppose three siblings disagree about a vacant home. One wants to sell now, one wants to repair it first, and one is interested in keeping it. Compare their timelines, repair and carrying costs, and financing needs. Ask a California probate or trust attorney to identify which issues depend on the estate documents and which decisions need consent or supervision. A mediator may help relatives work through expectations and expenses. Keep legal questions with qualified counsel, especially where authority, conflicts or occupancy are disputed.",
+          "If a co-owner or fiduciary lives outside Bakersfield, ask the title company how signatures and identification can be handled and what needs to be scheduled in advance. Share the same estimates and draft timelines with the people involved. Confirm shares, distributions and any reimbursement with the appropriate adviser so each person knows which questions are still open before a sale is discussed with a buyer."
         ]
       ],
       [
-        "Compare your selling options on net proceeds and effort",
+        "Track mortgage, tax and maintenance expenses while decisions are pending",
         [
-          "Ask a qualified local real estate professional how a sale in the home’s current condition might compare with making selected repairs first. For each option, note expected sale proceeds, written repair quotes, time and monthly holding costs, possible selling costs, and any payoff amounts you are able to verify. If you consider an as-is proposal, review the written conditions, who pays which costs and the possession terms. Consider keeping or renting the home if that fits the family’s goals and legal circumstances.",
-          "Use the carrying-cost and net-proceeds calculators below to compare scenarios with your own assumptions. Bring estate and tax questions to the appropriate licensed professionals, especially if you are unsure how sale proceeds or expenses should be handled."
+          "Record each due date and who paid the bill. Include mortgage statements, property taxes, insurance, utilities and essential maintenance. If someone lives there, speak with a qualified adviser before changing access, locks or possession. For an empty home, confirm vacancy coverage with the insurer and agree on who can arrange authorized maintenance. Keep invoices and proof of payment. Before anyone assumes reimbursement, ask the estate or trust adviser how to handle it.",
+          "If a loan is outstanding, ask the mortgage servicer what documents it uses to confirm a successor and who can obtain statements or a payoff quote. Save any time-sensitive notices. For California property taxes, ask the county assessor about change-in-ownership filings and whether a specific Proposition 19 exclusion might apply. Separately, discuss federal and state income tax with a tax professional. Federal rules for inherited-property basis have exceptions and depend on facts such as ownership and valuation."
         ]
       ],
       [
-        "Prepare the next conversation",
+        "Compare the home’s condition, timing and possible sale options",
         [
-          "Before contacting a professional, summarize the facts in a single page. Note the property address, what the deed shows, whether an estate or trust process has started, occupancy, bills coming due, repair concerns and which relatives or co-owners need to be involved. Mark unanswered questions and keep the supporting paperwork ready for a secure exchange.",
-          "SellMyKernHome is operated by Workside Software and provides education and a homeowner inquiry service only. Workside Software does not buy houses, act as a real estate brokerage or represent buyers or sellers. Use the inquiry form for a general property question and keep estate documents out of the form."
+          "Use written estimates to compare a sale in the home’s current condition with making selected repairs before listing. Include likely selling costs, any verified loan payoff, upkeep while you wait, and time to complete the work. Set realistic scenarios using your own information. The sale price alone tells you little about what might remain after expenses. If a relative wants to buy out the others, review valuation, financing, possible conflicts and the approvals that would be needed before anyone makes a commitment.",
+          "With professional help, compare written offers for price, financing, inspection terms, timing, possession and who pays closing costs. Ask which disclosures apply regardless of the condition or sale approach. The carrying-cost and net-proceeds tools below can help you compare assumptions. Have the person authorized to act and their advisers confirm the actual terms and how any proceeds or expenses should be handled."
+        ]
+      ],
+      [
+        "Prepare a brief before contacting potential buyers",
+        [
+          "Summarize the address, recorded ownership, estate or trust status, potential signers, occupancy, loan and tax deadlines, and known condition concerns. Identify what is still unknown. Have the existing deed, appointment or trust documents, statements and repair quotes available for professionals to review securely. Check readiness and authority before promising a buyer a particular closing date or accepting an offer.",
+          "SellMyKernHome is a lead-generation service operated by Workside Software. It provides general education and a homeowner inquiry form. Workside Software does not purchase homes, act as a real estate brokerage, represent sellers or buyers, or provide legal or tax advice. Use the inquiry form for a general property question and keep sensitive estate records out of it."
         ]
       ]
     ],
-    faq: [
+    "faq": [
       [
-        "Can I accept an offer if I am named in the will?",
-        "Confirm who has authority to sign before making a commitment. The will is one part of the review. A California probate or estate attorney can explain how the deed, estate documents and any court process affect the proposed sale."
+        "Does every inherited house in Kern County need formal probate?",
+        "The title, the way the deceased held the property, and the estate’s circumstances determine which transfer process may be available. California Courts explains several paths, and a California attorney can review the facts."
       ],
       [
-        "Does every inherited house in Kern County go through formal probate?",
-        "The route depends on the ownership and estate facts. California Courts describes several ways property may transfer, and an attorney can help identify what applies to your situation."
+        "Can one heir accept an offer for the whole house?",
+        "Start with current title and signing authority. A potential inheritance, family agreement or possession of the keys does not by itself give someone authority to commit the whole property."
       ],
       [
-        "Should we make repairs before talking about a sale?",
-        "Consider estimates and immediate upkeep first. Before authorizing larger work, confirm who can approve it and compare likely net proceeds, timing and buyer terms for an as-is sale and a sale after selected repairs."
+        "How can we move forward if one relative wants to keep the home?",
+        "Document each person’s goals and compare a sale, a potential buyout and continued ownership. Get professional guidance on authority, valuation, financing and any conflict before agreeing to terms."
       ]
     ],
-    sources: [
+    "sources": [
       [
         "California Courts: Guide to property after someone dies",
-        "https://selfhelp.courts.ca.gov/probate"
+        "https://www.selfhelp.courts.ca.gov/probate"
       ],
       [
         "California Courts: When formal probate may not be needed",
         "https://selfhelp.courts.ca.gov/probate/simple-transfer"
       ],
       [
-        "Kern County Superior Court: Self-help resources",
-        "https://www.kern.courts.ca.gov/self-help"
+        "California Courts: Overview of formal probate",
+        "https://selfhelp.courts.ca.gov/probate/formal-probate"
       ],
       [
-        "Kern County Assessor-Recorder",
-        "https://www.kerncounty.com/government/departments/assessor-recorder/contact-about/contact-assessor-recorder"
+        "California Probate Code § 10501: Court supervision for certain actions",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=10501."
+      ],
+      [
+        "California Probate Code § 15620: Joint exercise of trustee powers",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=15620."
+      ],
+      [
+        "California Probate Code § 16226: Trustee powers over property",
+        "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PROB&division=9.&title=&part=4.&chapter=2.&article=2."
+      ],
+      [
+        "Kern County Superior Court: Probate Division",
+        "https://www.kern.courts.ca.gov/divisions/probate"
+      ],
+      [
+        "Kern County Assessor-Recorder: Search for recorded documents",
+        "https://www.kerncounty.com/government/departments/assessor-recorder/records/search-for-recorded-documents-or-maps"
+      ],
+      [
+        "CFPB: Inherited homes and mortgages",
+        "https://www.consumerfinance.gov/ask-cfpb/i-recently-inherited-a-house-the-mortgage-lender-said-its-required-to-determine-my-ability-to-repay-before-it-will-let-me-take-over-the-mortgage-loan-is-this-true-en-1939/"
+      ],
+      [
+        "California Board of Equalization: Proposition 19",
+        "https://www.boe.ca.gov/prop19/"
+      ],
+      [
+        "IRS: Gifts and inheritances",
+        "https://www.irs.gov/faqs/interest-dividends-other-types-of-income/gifts-inheritances/gifts-inheritances"
       ]
     ],
-    related: [
+    "related": [
       [
         "/sell-inherited-house-bakersfield",
         "Review inherited-home selling options"
+      ],
+      [
+        "/insights/sell-as-is-or-repair-bakersfield",
+        "Compare as-is sale and repair scenarios"
       ],
       [
         "/sell-house-as-is-bakersfield",
