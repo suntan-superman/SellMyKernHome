@@ -147,7 +147,7 @@ export const articles = [
       ["City of Bakersfield: Building Information Guides", "https://www.bakersfieldcity.us/building-information-guides"],
       ["California Department of Real Estate: Disclosures in Real Property Transactions", "https://www.dre.ca.gov/files/pdf/re6.pdf"],
     ],
-    related: [["/sell-house-as-is-bakersfield", "Read the Bakersfield guide to selling a house as-is"], ["/insights/sell-as-is-or-repair-bakersfield", "Compare selling as-is with making repairs"], ["/tools/home-sale-net-proceeds-calculator", "Compare estimated net proceeds with your own figures"], ["/contact", "Make a private property inquiry"]],
+    related: [["/sell-house-as-is-bakersfield", "Read the Bakersfield guide to selling a house as-is"], ["/insights/selling-house-open-insurance-claim-california", "Review what to confirm when an insurance claim is still open"], ["/insights/sell-as-is-or-repair-bakersfield", "Compare selling as-is with making repairs"], ["/tools/home-sale-net-proceeds-calculator", "Compare estimated net proceeds with your own figures"], ["/contact", "Make a private property inquiry"]],
   },
   {
     slug: "selling-inherited-property-kern-county",

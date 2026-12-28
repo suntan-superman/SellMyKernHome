@@ -3,6 +3,122 @@
 export const networkArticles = [
   {
     "marketId": "kern-ca",
+    "slug": "selling-house-open-insurance-claim-california",
+    "title": "Can You Sell a House With an Open Insurance Claim in California?",
+    "metaTitle": "Selling a House With an Open Insurance Claim in California | SMKH",
+    "description": "Planning a California home sale with an open insurance claim? Review damage disclosures, lender-held funds, repair records and written closing terms.",
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "approvedForIndexing": true,
+    "sections": [
+      [
+        "Can a sale move forward while a claim is pending?",
+        [
+          "A California homeowner may be able to sell a damaged property while an insurance claim is open. Whether a particular sale can close depends on the condition of the house, the contract, the parties’ financing and insurance requirements, and what must happen with the claim or mortgage. A claim number or an initial payment does not tell you whether the house is repaired or whether money will be available by closing.",
+          "For a Bakersfield or Kern County home, start with three timelines. Write down what the insurer still needs, what work the house needs, and what a proposed sale would require before closing. Tell the professionals helping with the transaction about anything that may delay their work. If there is active damage or a safety issue, put immediate protection and qualified help first."
+        ]
+      ],
+      [
+        "Get the claim status and payment conditions in writing",
+        [
+          "Ask the insurer or adjuster for the current status, the covered scope it has communicated, and any items it still needs to review. Record amounts actually paid, the names on any checks, and whether additional payments depend on documentation or completed repairs. The California Department of Insurance explains that an initial payment may be an advance and that some payment terms depend on the policy and proof of repair or replacement. Keep proposed payments separate from confirmed funds when comparing sale options.",
+          "Ask what would happen if ownership changed before the claim was complete. Could the insurer still need access, receipts or an inspection? How would it handle checks already issued and amounts still under review? California Insurance Code section 520 addresses pre-loss agreements restricting the transfer of a claim after loss. That provision alone does not tell you how an assignment should be made or who has rights in your sale. Ask a California attorney to review the policy, the loss, the interest you propose to transfer and the contract. Confirm payment handling with the insurer in writing.",
+          "If you disagree with a decision, ask for the explanation and current deadlines in writing. Keep the correspondence alongside the policy, and ask a qualified adviser which steps matter before a closing date is set. An unresolved dispute can outlast the sale calendar. Compare a closing scenario that assumes no further claim money is available by that date with a scenario based only on the figures that the insurer and servicer have confirmed."
+        ]
+      ],
+      [
+        "Check how the mortgage lender or servicer handles proceeds",
+        [
+          "The California Department of Insurance notes that a check for home repairs will generally name both the homeowner and the mortgage lender when the property is mortgaged. A servicer may have an insurance-loss department and procedures for endorsing checks or releasing money as work is completed. Ask where any issued proceeds are being held, what documentation or inspections it requires, and what happens if the loan is paid off through the proposed sale.",
+          "Keep the estimated mortgage payoff separate from any insurance balance held for repairs. Ask escrow or the closing professional how they would verify figures and handle written instructions, including any amounts that cannot be released by closing. If the buyer is financing the purchase, ask their side to confirm whether the condition of the property, required repairs or availability of coverage affects approval. A change in ownership can require different insurance arrangements, so coordinate dates instead of assuming the seller’s policy will cover the buyer."
+        ]
+      ],
+      [
+        "Organize California disclosures and the repair record",
+        [
+          "California Civil Code section 1102.6 sets out the Transfer Disclosure Statement used for covered transactions. The form asks about various known conditions, and section 1102.3 addresses delivery. Applicability and exceptions depend on the transaction. Review the state Department of Real Estate’s disclosure guidance and get qualified help with what to disclose, when to deliver it, and how to update it if information changes. An as-is clause does not by itself resolve disclosure obligations.",
+          "Keep a dated folder of available photos, reports, the insurer’s scope, contractor estimates, invoices and any permits or inspection approvals. Label what was completed, what remains open and what is still uncertain. For example, distinguish a receipt for temporary roof protection from a final invoice for roof replacement. Provide relevant information to your advisers securely and confirm which records should be shared with a prospective buyer. Keep account credentials and unrelated personal information out of buyer-facing materials."
+        ]
+      ],
+      [
+        "Put repairs, credits and closing conditions in writing",
+        [
+          "You might compare waiting to complete defined work, negotiating a credit if permitted, or selling with agreed repairs left open. For each option ask who will authorize and pay for the work, when it must be complete, how it will be verified, and what happens if a deadline is missed. A credit proposed in negotiations may still need review by a buyer’s lender. Ask your attorney and closing professional to flag any term that depends on the insurer or servicer doing something that has not been confirmed.",
+          "For example, after a wind event a Kern County homeowner receives an insurer’s initial scope, but the contractor has only completed temporary protection. A prospective buyer proposes a credit for remaining work. Before signing, the owner can ask the insurer whether further inspection is required, the servicer how it will handle the jointly payable check, and the closing professional how the proposed credit and approvals would be recorded. The parties should avoid assuming that anticipated funds can pay the credit or that the buyer can collect the claim after closing."
+        ]
+      ],
+      [
+        "Use one checklist for the people who need to confirm the details",
+        [
+          "Insurer or adjuster. What is confirmed in writing? What decisions, inspections or documents are outstanding? How could a sale affect the remaining payment process?",
+          "Mortgage servicer. Who must endorse a check? Is money held for work, and what happens to that balance after a payoff?",
+          "Attorney and closing professional. What authority, disclosures, written instructions, contingencies or accountings does this sale require?",
+          "Buyer’s side and repair professionals. Which condition, financing and coverage requirements affect closing? What work has been verified and what remains an estimate?",
+          "Use the answers to compare timing and the net cost of each sale path. Keep an unresolved item visible until the party responsible confirms it in writing. SellMyKernHome is a lead-generation service operated by Workside Software. It does not purchase homes, act as a brokerage, represent sellers or buyers, or provide legal or insurance advice. Keep policies and other sensitive claim records out of the inquiry form."
+        ]
+      ]
+    ],
+    "faq": [
+      [
+        "Does the buyer automatically get the claim or settlement?",
+        "The policy, applicable law, rights of others such as a lender, and the actual sale documents can matter. Ask an attorney to review any proposed assignment and get written details from the insurer."
+      ],
+      [
+        "Can I count an expected claim payment toward closing?",
+        "Ask the insurer, servicer and closing professional what has been approved, where the funds are, and who can access them. Treat unconfirmed amounts as uncertain when comparing sale scenarios."
+      ],
+      [
+        "Does selling as-is mean I can skip the damage disclosures?",
+        "Get qualified advice on which disclosures apply to the property and transaction. Keep documented facts about known damage and repair status available, even when the offer contemplates no further repairs."
+      ]
+    ],
+    "sources": [
+      [
+        "California Department of Insurance: Residential Property Claims Guide",
+        "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/res-prop-claim.cfm"
+      ],
+      [
+        "California Insurance Code § 520",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=520."
+      ],
+      [
+        "California Civil Code § 1102.6: Transfer Disclosure Statement",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102.6."
+      ],
+      [
+        "California Civil Code § 1102.3: Delivery of disclosures",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102.3."
+      ],
+      [
+        "California Department of Real Estate: Disclosures in Real Property Transactions",
+        "https://www.dre.ca.gov/files/pdf/re6.pdf"
+      ]
+    ],
+    "related": [
+      [
+        "/insights/sell-water-damaged-house-bakersfield",
+        "Compare options for a water-damaged Bakersfield house"
+      ],
+      [
+        "/insights/california-seller-disclosure-requirements",
+        "Review California seller disclosure questions"
+      ],
+      [
+        "/insights/sell-as-is-or-repair-bakersfield",
+        "Compare an as-is sale with making repairs"
+      ],
+      [
+        "/tools/home-sale-net-proceeds-calculator",
+        "Compare possible net proceeds"
+      ],
+      [
+        "/contact",
+        "Start a private homeowner inquiry"
+      ]
+    ]
+  },
+  {
+    "marketId": "kern-ca",
     "slug": "selling-inherited-house-kern-county",
     "topic": "inheritance",
     "title": "Selling an Inherited House in Bakersfield: Where to Start",

@@ -93,11 +93,12 @@ test("Bakersfield water-damage guide uses local sources, related resources, and 
   assert.doesNotMatch(articles, /<a href=/);
 });
 test("network guides are unique, market scoped, and match the public allowlist", () => {
-  assert.equal(networkArticles.length, 12);
-  assert.equal(new Set(networkArticles.map((article) => article.slug)).size, 12);
+  assert.equal(networkArticles.length, 13);
+  assert.equal(new Set(networkArticles.map((article) => article.slug)).size, networkArticles.length);
   for (const marketId of ["kern-ca", "polk-fl", "hidalgo-tx", "baton-rouge-la"]) {
     const marketArticles = networkArticles.filter((article) => article.marketId === marketId);
-    assert.equal(marketArticles.length, 3, marketId);
+    assert.equal(marketArticles.length, marketId === "kern-ca" ? 4 : 3, marketId);
+    assert.equal(MARKET_ARTICLE_ROUTES[marketId].includes("/insights/selling-house-open-insurance-claim-california"), marketId === "kern-ca");
     for (const article of marketArticles) {
       assert.equal(article.approvedForIndexing, true);
       assert.match(article.published, /^\d{4}-\d{2}-\d{2}$/);

@@ -7,6 +7,7 @@ import { expansionContent } from "../content/expansion-markets.js";
 
 // These existing supplements have a local legal, language, or property focus.
 const marketSupplements = new Map([
+  ["selling-house-open-insurance-claim-california", "kern-ca"],
   ["selling-house-old-roof-polk-county", "polk-fl"],
   ["selling-house-multiple-owners-hidalgo-county", "hidalgo-tx"],
   ["vender-casa-condado-hidalgo", "hidalgo-tx"],
