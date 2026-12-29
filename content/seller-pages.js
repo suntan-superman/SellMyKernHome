@@ -100,26 +100,142 @@ export const sellerPages = {
   },
   "sell-house-needs-repairs-bakersfield": {
     approvedForIndexing: true,
-    title: "Selling a Bakersfield House That Needs Repairs",
-    metaTitle: "Sell a House Needing Work in Bakersfield",
-    description: "Organize repair facts, estimates, disclosures, and sale-path questions for a Bakersfield or Kern County house that needs work.",
+    updated: "2026-12-29",
+    title: "Selling a House That Needs Major Repairs in Bakersfield",
+    metaTitle: "Bakersfield Home Sale With Major Repairs",
+    description: "Compare repairing a Bakersfield home before sale with selling as-is. Organize estimates, review California disclosure questions and calculate net proceeds.",
     eyebrow: "HOMES THAT NEED WORK",
-    intro: "A long repair list does not have to become a rushed decision. Document what you know, protect the property, and compare realistic costs and transaction terms.",
-    lead: "Roof, plumbing, electrical, water, foundation, cooling, and deferred maintenance can affect preparation, buyer interest, inspections, and price. The goal is not to guess at the perfect renovation; it is to understand the tradeoffs of repairing, listing in current condition, or considering another documented path.",
+    intro: "When a Bakersfield house needs roof, foundation, plumbing or electrical work, start by protecting the property and finding out what the work would actually involve. Then compare the written terms and likely proceeds of each selling path.",
+    lead: "A repair list is a starting point for a sale decision. Separate urgent conditions from work that could wait. Ask a qualified professional to clarify anything that could affect safety or significantly change your budget. Workside Software operates Sell My Kern Home as a homeowner information and inquiry service. Workside Software does not buy homes, act as a real estate brokerage or represent sellers.",
     considerations: [
-      ["Safety and preservation", "Address urgent hazards or active damage first, and use qualified professionals for work beyond your expertise."],
-      ["Scope and evidence", "Photographs, inspection reports, permits, invoices, and independent estimates can make comparisons more concrete."],
-      ["Cost versus benefit", "Consider repair cost, project time, carrying costs, possible value change, and the risk of additional findings."],
-      ["Written transaction terms", "Understand inspection rights, repair credits, contingencies, access, and which party pays each cost."],
+      [
+        "Assess the property before deciding what to repair",
+        "Start with a dated inventory of symptoms, photos taken safely, prior reports, invoices, permits and any unresolved insurance questions. Separate what you saw, what a professional confirmed and what you still need to learn. A ceiling stain might relate to an old roof leak or an active plumbing issue. If it is unsafe to enter an area or you see an immediate hazard, keep clear and use qualified help or emergency services as appropriate. For an occupied home, plan inspection access with everyone who lives there."
+      ],
+      [
+        "Separate structural and roofing problems",
+        "Describe signs such as a new crack or a door that no longer closes, including when the change first appeared. Ask a qualified structural professional whether an evaluation is warranted and what its scope should be. For roofing, collect any previous repair invoices and ask whether the problem is limited to one area or may involve underlayment, decking or water damage inside. A roofer’s written scope can distinguish a targeted repair from a replacement and identify what an estimate cannot confirm until work begins."
+      ],
+      [
+        "Clarify plumbing and electrical scope",
+        "List repeated drain backups, visible water damage, shutoffs, unavailable fixtures or electrical concerns. Share any prior specialist report and dates of service. Ask qualified professionals whether the proposed work addresses the underlying problem and which costs could follow, such as opening and restoring walls. Give buyers factual records instead of describing a symptom as permanently fixed when you only have a temporary repair receipt. For damaged finishes after a leak, use the water-damage guide below to organize the claim and repair records separately."
+      ],
+      [
+        "Get estimates you can actually compare",
+        "Ask for an itemized scope, expected schedule, exclusions and circumstances that could change the price. Confirm what is included for permits, disposal, wall or flooring restoration and final inspections where relevant. For a Bakersfield address, check the permitting authority for the property before assuming which rules apply. Compare like scopes and ask how each contractor would document any work. Set aside a separate allowance if the cause or full extent of a problem is uncertain. Include time for finding a contractor and scheduling the work."
+      ],
+      [
+        "Compare the cost of waiting with the cost of the work",
+        "Build a timeline for each path using dates a contractor or potential buyer can explain. Add mortgage interest if applicable, taxes, insurance, basic utilities, security and ongoing maintenance for the time you expect to hold the house. If you plan to vacate it while work is underway, ask your insurer about coverage and any requirements for a vacant or unoccupied home. Calculate an extra month of holding costs and add it as a separate sensitivity check. Even a fairly clear repair estimate can leave uncertainty in the timing."
+      ],
+      [
+        "Compare repairing first with selling as-is",
+        "Repairing first may make sense when you can fund a well-defined scope, complete the work in time and document the result for buyers. Selling in current condition may make sense if the scope is uncertain or you prefer to avoid managing the work. A buyer can still want an inspection, a price adjustment or particular contract terms. Ask what each path requires before closing, including who bears the cost of urgent work and what happens if a repair uncovers a second problem. Consider the cost of holding the property during either process."
+      ],
+      [
+        "Prepare for California disclosures",
+        "California Civil Code sections 1102 and 1102.6 address disclosure requirements for covered residential transfers and set out the Transfer Disclosure Statement. The form asks about known significant defects or malfunctions in areas including roofs, foundations, electrical systems and plumbing. An as-is clause does not remove disclosure duties that apply to a transaction. Exemptions and other requirements depend on the sale. Assemble known facts and relevant reports, and ask a qualified California real estate attorney or licensed real estate professional what needs to be delivered and when. The official statute and state guidance are linked below."
+      ],
+      [
+        "Separate inspection, appraisal and financing questions",
+        "An inspection helps a buyer evaluate condition. An appraisal generally serves a valuation purpose, and a lender may have its own property requirements under the proposed loan. Ask which inspections the buyer wants, how long the review period lasts and what the contract allows if the buyer requests repairs or the lender requires work. A cash buyer might have no loan contingency and still reserve inspection or cancellation rights. Review actual written terms and available evidence of financing or funds with an independent professional before relying on a closing date."
+      ],
+      [
+        "Check the whole agreement and the net proceeds",
+        "Start with the stated price, then subtract costs you expect to incur under the specific path. Ask which party pays closing costs, whether the buyer requests a credit, who pays for repairs, whether deadlines can extend and what deposit and cancellation terms apply. If an agreement allows assignment, ask who would close and who is responsible if plans change. If you have a mortgage payoff or liens, include them in your own worksheet. Review actual figures and terms with qualified professionals before deciding."
+      ],
+      [
+        "Give each professional a specific question",
+        "Ask a contractor what evidence would change the scope and whether there is a lower-cost way to address the essential issue. Ask a licensed real estate professional familiar with Bakersfield to explain how they compare properties with similar condition and sale terms. Ask a California attorney to review anything you do not understand about disclosures, contingencies or signing authority. Bring a short list of your priorities, such as preserving cash or limiting time carrying the home. The advice you need depends on whether the biggest unknown is condition, financing, price or the agreement itself."
+      ]
     ],
-    questions: ["Which work is urgent, optional, or still uncertain?", "Would an independent inspection or estimate change the decision?", "How do the likely net proceeds compare after repair and holding costs?", "Which known conditions may need to be disclosed?"],
-    sources: [["California Department of Real Estate: Disclosures in Real Property Transactions", "https://www.dre.ca.gov/files/pdf/re6.pdf"]],
+    comparison: {
+      title: "Hypothetical net proceeds from two sale paths",
+      intro: "These fictional numbers illustrate how repair spending and a longer holding period can narrow the difference between two prices. They do not estimate anyone’s property value, repair bill or offer.",
+      columns: [
+        "Repair before sale",
+        "Sell in current condition"
+      ],
+      rows: [
+        [
+          "Assumed sale price",
+          "$320,000",
+          "$290,000"
+        ],
+        [
+          "Seller-paid repairs",
+          "−$20,000",
+          "$0"
+        ],
+        [
+          "Estimated costs while holding",
+          "−$4,000",
+          "−$1,000"
+        ],
+        [
+          "Assumed selling and closing costs",
+          "−$14,000",
+          "−$13,000"
+        ],
+        [
+          "Illustrative net before loan payoffs, liens and taxes",
+          "$282,000",
+          "$276,000"
+        ]
+      ],
+      note: "The hypothetical repaired path nets $6,000 more on these assumptions. Another $8,000 in repair expense would bring its estimate to $274,000. Replace each number with your own estimate or documented term, including any repairs, credits, taxes and debt that apply. The result can change if the property takes longer to sell, defects are discovered or a buyer changes the terms."
+    },
+    questions: [
+      "Which problems need immediate protection or a specialist evaluation?",
+      "What is excluded from each estimate, and when can the work realistically start and finish?",
+      "What documents and disclosures should I prepare for this transaction?",
+      "Which contingencies, access rights and repair requests are part of the buyer’s written proposal?",
+      "What supports the buyer’s ability to close, and which costs come out of my proceeds?"
+    ],
+    sources: [
+      [
+        "California Civil Code § 1102, applicability of transfer-disclosure rules",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102."
+      ],
+      [
+        "California Civil Code § 1102.6, Transfer Disclosure Statement",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102.6."
+      ],
+      [
+        "California Department of Real Estate: Disclosures in Real Property Transactions",
+        "https://www.dre.ca.gov/files/pdf/re6.pdf"
+      ],
+      [
+        "Consumer Financial Protection Bureau: Home buying and inspection contingencies",
+        "https://www.consumerfinance.gov/owning-a-home/explore/find-the-right-home/"
+      ]
+    ],
     related: [
-      ["/selling-situations/vacant-property", "Planning for a vacant property"],
-      ["/sell-house-as-is-bakersfield", "Selling as-is in Bakersfield"],
-      ["/insights/sell-water-damaged-house-bakersfield", "Prepare a water-damage and repair record"],
-      ["/how-it-works", "What happens after an inquiry"],
-    ],
+      [
+        "/insights/sell-as-is-or-repair-bakersfield",
+        "Compare selling as-is with making repairs"
+      ],
+      [
+        "/sell-house-as-is-bakersfield",
+        "Understand how an as-is sale works in Bakersfield"
+      ],
+      [
+        "/insights/sell-water-damaged-house-bakersfield",
+        "Prepare a water-damage and repair record"
+      ],
+      [
+        "/tools/home-sale-net-proceeds-calculator",
+        "Run the net proceeds comparison with your own figures"
+      ],
+      [
+        "/selling-situations/vacant-property",
+        "Plan for a vacant property during repairs"
+      ],
+      [
+        "/how-it-works",
+        "What happens after an inquiry"
+      ]
+    ]
   },
   "sell-vacant-house-bakersfield": {
     approvedForIndexing: true,
