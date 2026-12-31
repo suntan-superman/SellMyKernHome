@@ -1,44 +1,162 @@
 export const sellerPages = {
   "sell-your-house-bakersfield": {
     approvedForIndexing: true,
-    updated: "2026-11-20",
-    title: "Sell Your House in Bakersfield: Start by Comparing Your Options",
-    metaTitle: "Sell Your House in Bakersfield",
-    description: "A practical starting point for Bakersfield homeowners comparing how to sell, what to prepare, and which questions to ask before choosing a path.",
+    updated: "2026-12-31",
+    title: "Should You Sell Your Bakersfield House in 2027?",
+    metaTitle: "Sell Your Bakersfield House in 2027?",
+    description: "Decide whether to sell your Bakersfield house in 2027. Compare timing, mortgage payoff, repairs, disclosure records and the net proceeds of written offers.",
     eyebrow: "BAKERSFIELD HOME SELLING OPTIONS",
-    intro: "Selling a Bakersfield home can involve repairs, timing, occupancy, costs, and more than one possible path. Start with the property facts and the outcome that matters to you.",
-    lead: "There is no single route that fits every Kern County homeowner. Some owners prepare and list a property, some seek a direct transaction, and others decide to hold or rent. The useful comparison is based on written terms, realistic costs, and your priorities—not a headline promise.",
+    intro: "Selling in 2027 may make sense if it fits your household’s plans and the sale terms can support your next step. Start with your deadline, the condition of the house, and what you would keep after paying the costs of a sale.",
+    lead: "A Bakersfield homeowner planning a move has different decisions from someone who can keep a vacant house for another year. Compare selling, waiting and any other workable options on the same terms. Use current local evidence from a qualified professional if you need a price estimate. Workside Software operates Sell My Kern Home as a homeowner information and inquiry service. Workside does not buy homes, act as a real estate brokerage, or represent buyers or sellers.",
     considerations: [
-      ["Condition and preparation", "List known repairs and decide which improvements, if any, deserve estimates before you compare paths."],
-      ["Timing and flexibility", "Identify dates that matter, but leave room for inspections, title work, financing, and other third parties."],
-      ["Net proceeds", "Compare expected proceeds after repairs, carrying costs, professional fees, credits, and transaction expenses."],
-      ["Certainty and obligations", "Review contingencies, access, possession, cancellation rights, and who is responsible for each step."],
+      [
+        "Start with the reason you are considering a sale",
+        "Write down what needs to change in 2027 and what selling would make possible. A new job, a change in household size, an inherited property or a difficult maintenance burden can each point to a different timeline. Note the date you need to move, when you could allow showings or inspections, how much flexibility you have, and where you would live next. Include moving costs, deposits, temporary lodging or an overlap between two homes if those might affect the decision."
+      ],
+      [
+        "Compare the time you have with the steps you expect",
+        "Work backward from your preferred move and keep space for repair estimates, preparation, marketing, inspection, financing, title review and possession. Ask a qualified local professional which steps are commonly dependent on others for the path you’re considering. Treat a proposed closing date as a term to review. A buyer’s financing, a title issue or a late repair finding can change it. If you can wait, set a date to revisit the decision and estimate another month of taxes, insurance, utilities, debt costs and maintenance."
+      ],
+      [
+        "Check property condition before pricing the work",
+        "Make a list of known issues and separate urgent protection from work that might affect presentation or buyer options. Gather records for roof leaks, drainage, cooling, plumbing, electrical systems or structural concerns that apply. Include dates and indicate which items a professional evaluated. If you need a repair estimate, ask what the written scope includes, what might change after work begins and how much time the job could take. Compare that timeline and budget with the cost and risk of selling in current condition."
+      ],
+      [
+        "Estimate what you would keep after payoffs and costs",
+        "Start with possible sale prices supported by recent comparable sales or written terms. Request a payoff estimate from your mortgage servicer using a relevant date. The balance on a statement can differ from the amount due to satisfy the loan on a particular day. Subtract applicable liens or other payoffs, selling and closing costs, credits and seller-paid work. If you are comparing paths from today, account for costs you pay while holding the property and avoid counting the same expense twice. Discuss any tax questions separately with a qualified adviser."
+      ],
+      [
+        "Run a comparison with your own figures",
+        "For illustration, assume a $320,000 proposed price, a $190,000 mortgage payoff, $17,000 in selling costs and credits, and $8,000 in repairs and carrying costs. The estimated net on those assumptions is $105,000 before taxes or other amounts you have not included. A different path at $310,000 with the same payoff and $14,000 in total other costs would leave $106,000. Both numbers are hypothetical. Use the net proceeds calculator below with your own estimates and rerun the comparison if costs or contract terms change."
+      ],
+      [
+        "Confirm ownership and gather disclosure records early",
+        "Find the deed, property tax information, mortgage statements and any available records for liens, trust ownership, co-owners or an estate. A title or escrow professional can help identify records needed for closing. Ask a qualified California attorney about authority to act if a trust, estate or ownership dispute is involved. For covered transfers, California Civil Code sections 1102 and 1102.6 address disclosure requirements and the Transfer Disclosure Statement. Organize known condition issues, relevant reports, permits and repair documents. Selling as-is does not waive disclosure duties that apply. Which rules or exemptions apply depends on the transaction."
+      ],
+      [
+        "Use current local evidence to assess written offers",
+        "If you need market context, ask for recent comparable completed sales and relevant current listings in a similar area, condition and property type. Ask how the professional accounted for differences. When reviewing offers, compare net proceeds, who pays each cost, financing documentation, inspection and appraisal contingencies, due diligence dates, closing, and when possession changes. Ask whether the agreement permits assignment or allows a buyer to cancel or request changes. A short deadline can matter if it leaves little time for independent review."
+      ],
+      [
+        "Decide what would make waiting the better choice",
+        "Set a few conditions that would change your decision. You might wait for co-owners to agree, finish an urgent repair, or clarify whether the proceeds will cover the move you have in mind. If you plan to hold the home, budget for an extra month and decide who will handle maintenance or access. If you need to move regardless of the sale date, compare the cost of overlapping housing with the flexibility it buys you. Give the decision a review date and list the specific information you want by then. That makes waiting an intentional choice based on your circumstances."
+      ]
     ],
     comparison: {
       title: "Compare the complete written paths—not just the headline price",
       intro: "A traditional listing and a direct or cash proposal can place different costs, tasks, contingencies, and risks on the seller. Ask for written information and compare the likely net result.",
-      columns: ["Traditional market listing", "Direct or cash proposal"],
-      rows: [
-        ["Price and net proceeds", "Request current market evidence and a seller net estimate that includes preparation, professional compensation, credits, and transaction expenses.", "Ask how the price was calculated and request a seller net estimate showing every cost, credit, payoff, or deduction."],
-        ["Preparation and access", "Clarify repairs, cleaning, staging, photography, showings, inspections, appraisal access, and occupancy needs.", "Clarify walkthroughs, inspections, cleanup, access, and whether later findings can change the price or terms."],
-        ["Contingencies and certainty", "Review financing, appraisal, inspection, title, home-sale, and other contingencies, including cancellation rights.", "Verify the buyer's identity and funding plan, then review due diligence, title conditions, assignment language, and cancellation rights."],
-        ["Timing and possession", "Account for preparation, marketing, contract, financing, title, closing, and possession dependencies.", "Account for due diligence, title, funding, approvals, closing, and possession; a proposed date is not a guarantee."],
-        ["Professional roles", "Identify any broker or agent, the services and duties involved, compensation, and who each professional represents.", "Identify the buyer and every representative or intermediary. Verify any claimed license, agency, or contracting role."],
+      columns: [
+        "Traditional market listing",
+        "Direct or cash proposal"
       ],
-      note: "A higher headline price is not always a higher net result, and a shorter proposed timeline is not guaranteed until the written conditions and third-party steps are understood.",
+      rows: [
+        [
+          "Price and net proceeds",
+          "Request current market evidence and a seller net estimate that includes preparation, professional compensation, credits, and transaction expenses.",
+          "Ask how the price was calculated and request a seller net estimate showing every cost, credit, payoff, or deduction."
+        ],
+        [
+          "Preparation and access",
+          "Clarify repairs, cleaning, staging, photography, showings, inspections, appraisal access, and occupancy needs.",
+          "Clarify walkthroughs, inspections, cleanup, access, and whether later findings can change the price or terms."
+        ],
+        [
+          "Contingencies and certainty",
+          "Review financing, appraisal, inspection, title, home-sale, and other contingencies, including cancellation rights.",
+          "Verify the buyer's identity and funding plan, then review due diligence, title conditions, assignment language, and cancellation rights."
+        ],
+        [
+          "Timing and possession",
+          "Account for preparation, marketing, contract, financing, title, closing, and possession dependencies.",
+          "Account for due diligence, title, funding, approvals, closing, and possession; a proposed date is not a guarantee."
+        ],
+        [
+          "Professional roles",
+          "Identify any broker or agent, the services and duties involved, compensation, and who each professional represents.",
+          "Identify the buyer and every representative or intermediary. Verify any claimed license, agency, or contracting role."
+        ]
+      ],
+      note: "A higher headline price is not always a higher net result, and a shorter proposed timeline is not guaranteed until the written conditions and third-party steps are understood."
     },
-    questions: ["Who is the proposed buyer or representative, and what role are they performing?", "What inspections, contingencies, or approvals remain?", "Which costs would I be expected to pay?", "May I have independent legal, tax, or real-estate advice before signing?"],
-    sources: [["California Department of Real Estate: Disclosures in Real Property Transactions", "https://www.dre.ca.gov/files/pdf/re6.pdf"]],
-    related: [
-      ["/sell-house-oildale", "Oildale records and local property questions"],
-      ["/sell-house-rosedale", "Rosedale parcel and property checklist"],
-      ["/sell-vacant-house-bakersfield", "Plan for an empty Bakersfield or Kern County home"],
-      ["/sell-house-as-is-bakersfield", "Selling a Bakersfield house as-is"],
-      ["/sell-rental-property-bakersfield", "Planning a rental or tenant-occupied sale"],
-      ["/selling-situations/vacant-property", "Questions for a vacant Kern County home"],
-      ["/how-it-works", "How the inquiry process works"],
-      ["/faq", "Questions about the inquiry process"],
+    questions: [
+      "What comparable sales support this price range, and which differences matter for my property?",
+      "What payoff and seller costs are included in each estimate, and what could change before closing?",
+      "Who would represent me, what would their service include, and how would they be compensated?",
+      "What might change the timeline, and what happens if financing, inspection or title conditions are not met?",
+      "Which documents, signatures and disclosures should I have ready, and who can advise me about them?"
     ],
+    sources: [
+      [
+        "California Civil Code § 1102, applicability of transfer disclosures",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102."
+      ],
+      [
+        "California Civil Code § 1102.6, Transfer Disclosure Statement",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1102.6."
+      ],
+      [
+        "California Department of Real Estate: Disclosures in Real Property Transactions",
+        "https://www.dre.ca.gov/files/pdf/re6.pdf"
+      ],
+      [
+        "Consumer Financial Protection Bureau: Mortgage payoff amounts",
+        "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/"
+      ]
+    ],
+    related: [
+      [
+        "/tools/home-sale-net-proceeds-calculator",
+        "Compare estimated net proceeds"
+      ],
+      [
+        "/tools/home-carrying-cost-calculator",
+        "Estimate the cost of holding the house"
+      ],
+      [
+        "/sell-house-needs-repairs-bakersfield",
+        "Decide how to handle major repairs"
+      ],
+      [
+        "/insights/sell-as-is-or-repair-bakersfield",
+        "Compare repairing first with selling as-is"
+      ],
+      [
+        "/sell-inherited-house-bakersfield",
+        "Find the starting records for an inherited home"
+      ],
+      [
+        "/sell-house-oildale",
+        "Oildale records and local property questions"
+      ],
+      [
+        "/sell-house-rosedale",
+        "Rosedale parcel and property checklist"
+      ],
+      [
+        "/sell-vacant-house-bakersfield",
+        "Plan for an empty Bakersfield or Kern County home"
+      ],
+      [
+        "/sell-house-as-is-bakersfield",
+        "Selling a Bakersfield house as-is"
+      ],
+      [
+        "/sell-rental-property-bakersfield",
+        "Planning a rental or tenant-occupied sale"
+      ],
+      [
+        "/selling-situations/vacant-property",
+        "Questions for a vacant Kern County home"
+      ],
+      [
+        "/how-it-works",
+        "How the inquiry process works"
+      ],
+      [
+        "/faq",
+        "Questions about the inquiry process"
+      ]
+    ]
   },
   "sell-house-as-is-bakersfield": {
     approvedForIndexing: true,
